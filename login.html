@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://wpsztmnmbakhqrnpjaga.supabase.co https://i.ytimg.com; connect-src 'self' https://wpsztmnmbakhqrnpjaga.supabase.co wss://wpsztmnmbakhqrnpjaga.supabase.co https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://iframe.mediadelivery.net https://drive.google.com; media-src 'self' https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F0E8">
+<title>ادخل حسابك — المالية ببساطة</title>
+<meta name="description" content="ادخل حسابك أو افتح حساب جديد على منصة المالية ببساطة.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css?v=202612200319">
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+<style>
+.auth{max-width:480px;margin:0 auto;padding:36px 22px 60px;position:relative}
+.auth h1{font-family:var(--display);font-size:52px;margin:14px 0 6px}
+.mode{display:flex;gap:22px;border-bottom:1px solid var(--rule);margin:10px 0 22px}
+.mode button{border:0;background:none;padding:10px 0;font-weight:700;font-size:16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--muted)}
+.mode button.on{color:var(--ink);border-color:var(--red)}
+.tacc{margin-bottom:22px;padding:14px 16px}
+.tacc .hd{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted);padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.tacc .cols{display:grid;grid-template-columns:1fr 1fr;min-height:70px}
+.tacc .cols div{padding:8px 10px;font-family:var(--mono);font-size:14px;word-break:break-all;overflow:hidden}
+.tacc .cols div:first-child{border-left:2px solid var(--ink)}
+.tacc .lab{font-size:11px;color:var(--muted);display:block}
+.tacc .sum{display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid var(--rule);font-family:var(--mono)}
+.tacc .dbl{height:6px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:4px;transform:scaleX(0);transform-origin:right;transition:transform .5s}
+.tacc.ok .dbl{transform:none}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.types button{min-height:48px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper2);font-weight:600;cursor:pointer}
+.types button.on{background:var(--ink);color:var(--paper)}
+.done{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(244,240,232,.92)}
+.done .stamp{width:150px;height:150px;font-size:26px}
+.lines{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;font-family:var(--mono);font-size:52px;color:var(--ink);opacity:.045;line-height:1.1}
+</style>
+<div class="lines" id="lines" aria-hidden="true"></div>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><b>المالية ببساطة</b><span>RS—25 · ح/ 0001</span></a></div></header>
+
+<main class="auth">
+  <h1 id="h1">ادخل حسابك.</h1>
+  <div class="mode" role="tablist"><button id="mLogin" class="on" role="tab">عندي حساب</button><button id="mSignup" role="tab">حساب جديد</button></div>
+
+  <div class="sheet tacc" id="tacc" aria-hidden="true">
+    <div class="hd"><span>ح/ دخولك للمنصة</span><span>قيد رقم <span id="qn">0101</span></span></div>
+    <div class="cols"><div><span class="lab">مدين · البريد</span><span id="drv">—</span></div><div><span class="lab">دائن · كلمة السر</span><span id="crv">—</span></div></div>
+    <div class="sum"><span id="drn">0</span><span class="muted" style="font-family:var(--body);font-size:13px">المجموع</span><span id="crn">0</span></div>
+    <div class="dbl"></div>
+  </div>
+
+  <form id="form" novalidate>
+    <div id="signupOnly" class="hidden">
+      <div class="field"><label for="name">اسمك</label><input class="input" id="name" autocomplete="name" maxlength="60" placeholder="الاسم الثلاثي"></div>
+      <div class="field"><label>حسابك</label>
+        <div class="types" id="types">
+          <button type="button" data-t="tawjihi" data-c="2009">ح/ توجيهي 2009</button>
+          <button type="button" data-t="tawjihi" data-c="2008">ح/ تكميلي 2008</button>
+          <button type="button" data-t="school">ح/ ثقافة مالية 7–11</button>
+          <button type="button" data-t="uni">ح/ جامعة</button>
+        </div>
+      </div>
+      <div class="field hidden" id="gradeF"><label for="grade">الصف</label>
+        <select class="input" id="grade"><option value="7">السابع</option><option value="8">الثامن</option><option value="9" selected>التاسع</option><option value="10">العاشر</option><option value="11">الحادي عشر</option></select></div>
+      <div class="field hidden" id="regionF"><label for="region">وين بتدرس؟</label>
+        <select class="input" id="region"><option value="jo">الأردن</option><option value="gulf">الخليج</option><option value="na">شمال أفريقيا</option></select></div>
+      <div class="field"><label for="phone">رقم الموبايل (اختياري)</label><input class="input" id="phone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07xxxxxxxx"></div>
+    </div>
+    <div class="field"><label for="email">البريد الإلكتروني</label><input class="input" id="email" type="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com" required></div>
+    <div class="field" id="passF"><label for="pass">كلمة السر</label><input class="input" id="pass" type="password" autocomplete="current-password" dir="ltr" placeholder="8 أحرف على الأقل" minlength="8" required></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn solid block" id="go" type="submit">ادخل</button>
+  </form>
+  <button class="btn block" id="google" style="margin-top:12px">المتابعة بحساب Google</button>
+  <p style="text-align:center;margin-top:16px"><button class="link muted" id="forgot">نسيت كلمة السر؟</button></p>
+  <p class="muted" style="text-align:center;font-size:14px">المدين = الدائن، وبعدها بندخلك.</p>
+</main>
+
+<div class="done hidden" id="done"><div style="text-align:center"><div class="stamp">مُرحَّل ✓</div><p class="display" style="font-size:30px;margin-top:22px" id="doneT">أهلاً فيك!</p><p class="muted" id="doneS"></p></div></div>
+
+<script type="module" src="assets/js/login.js?v=202612200319"></script>
+</body>
+</html>

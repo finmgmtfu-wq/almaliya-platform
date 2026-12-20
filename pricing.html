@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://wpsztmnmbakhqrnpjaga.supabase.co https://i.ytimg.com; connect-src 'self' https://wpsztmnmbakhqrnpjaga.supabase.co wss://wpsztmnmbakhqrnpjaga.supabase.co https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://iframe.mediadelivery.net https://drive.google.com; media-src 'self' https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F0E8">
+<title>الاشتراك — المالية ببساطة</title>
+<meta name="description" content="باقات المالية ببساطة: التوجيهي، الثقافة المالية 7–11، ومبادئ المحاسبة للجامعة.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css?v=202612200319">
+</head>
+<body>
+<style>
+.pw{padding-top:34px}
+.pw h1{font-family:var(--display);font-size:clamp(44px,7vw,72px);margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px;align-items:start}
+@media(max-width:900px){.cards{grid-template-columns:1fr;max-width:460px}}
+.pc{position:relative;background:var(--paper2);border:1px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;animation:rise .6s both;transition:transform .3s}
+.pc:hover{transform:translateY(-5px)}
+.pc.feat{background:var(--ink);color:var(--paper);box-shadow:12px 12px 0 var(--red)}
+.pc.sel{outline:3px solid var(--red);outline-offset:3px}
+.pc .img{aspect-ratio:3/2;overflow:hidden;border-bottom:1px solid var(--ink)}
+.pc .img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pc .in{padding:22px;display:flex;flex-direction:column;gap:10px}
+.pc .badge{position:absolute;top:-14px;right:20px;background:var(--red);color:#fff;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;z-index:2}
+.pc .price{display:flex;align-items:baseline;gap:8px}
+.pc .price b{font-family:var(--mono);font-size:52px;line-height:1}
+.pc.feat .price b{font-size:62px}
+.pc s{font-family:var(--mono);opacity:.6}
+.pc ul{list-style:none;padding:0;margin:4px 0}
+.pc li{padding:4px 0}.pc li::before{content:"✓ ";color:var(--red);font-weight:700}
+.pc.feat li::before{color:var(--paper)}
+.pc .timer{align-self:flex-start;border:1px dashed currentColor;padding:4px 10px;font-family:var(--mono);font-size:13px}
+.checkout{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:60px 0 80px}
+@media(max-width:900px){.checkout{grid-template-columns:1fr}}
+.inv{padding:26px}
+.inv .r{display:flex;align-items:baseline;gap:12px;padding:14px 0}
+.inv .dots{flex:1;border-bottom:2px dotted #B8AE9C}
+.method{width:100%;text-align:right;min-height:64px;padding:12px 16px;border:1.5px solid var(--ink);border-radius:14px;background:transparent;cursor:pointer;margin-bottom:10px}
+.method.on{border-color:var(--red);background:var(--paper2)}
+.method[disabled]{opacity:.5;cursor:not-allowed}
+.cliq{background:#ECE6DA;border-radius:14px;padding:16px;margin:12px 0}
+.cliq .mono{font-size:20px;font-weight:600}
+</style>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><b>المالية ببساطة</b><span>RS—25</span></a><span class="grow"></span><span id="topR"><a class="btn sm" href="login.html">ادخل حسابك</a></span></div></header>
+<main class="wrap pw">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+    <div><div class="kicker" id="kick">§ الاشتراك</div><h1>اختار باقتك.</h1>
+      <p class="muted" style="font-size:18px;margin:0">أول درس من كل وحدة مجاني دايماً. الاشتراك بينربط بحسابك وبيفتح على أي جهاز.</p></div>
+    <div id="pick" class="hidden"><div class="kicker" style="margin-bottom:6px">اختار مسارك:</div><div class="seg" id="seg"></div></div>
+  </div>
+  <div id="regionBar" class="hidden" style="margin-top:18px"><span class="kicker">المنطقة: </span><span class="seg" id="reg" style="display:inline-flex"></span></div>
+  <div class="cards" id="cards"></div>
+  <section class="checkout hidden" id="checkout">
+    <div class="sheet inv">
+      <div class="kicker" style="text-align:center;padding-bottom:12px;border-bottom:1px dashed #B8AE9C">فاتورة · المالية ببساطة</div>
+      <div class="r"><b class="display" style="font-size:22px" id="iName"></b><span class="dots"></span><span class="mono" id="iPrice"></span></div>
+      <div id="iScope"></div>
+      <div style="color:var(--green);font-size:15px;padding-bottom:12px" id="iSave"></div>
+      <div class="r" style="border-top:2px solid var(--ink)"><b>المجموع</b><span class="grow"></span><b class="mono" style="font-size:32px" id="iTotal"></b></div>
+      <div class="total"></div>
+    </div>
+    <div>
+      <b class="display" style="font-size:28px">طريقة الدفع</b>
+      <div style="margin-top:14px" id="methods"></div>
+      <div id="pay"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="assets/js/pricing.js?v=202612200319"></script>
+</body>
+</html>

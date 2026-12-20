@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://wpsztmnmbakhqrnpjaga.supabase.co https://i.ytimg.com; connect-src 'self' https://wpsztmnmbakhqrnpjaga.supabase.co wss://wpsztmnmbakhqrnpjaga.supabase.co https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://iframe.mediadelivery.net https://drive.google.com; media-src 'self' https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F0E8">
+<title>المالية ببساطة — المحاسبة والثقافة المالية ببساطة</title>
+<meta name="description" content="دروس مصوّرة قصيرة، ملخصات، واختبارات على نمط الوزارة للتوجيهي والثقافة المالية 7–11 ومبادئ المحاسبة للجامعة. أول درس من كل وحدة ببلاش.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css?v=202612200319">
+</head>
+<body>
+<style>
+.hero{padding:56px 0 64px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hand{width:100%;max-width:560px;height:auto;overflow:visible}
+.hand text{font-family:var(--display);font-weight:700;fill:transparent;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 2.4s cubic-bezier(.6,0,.2,1) forwards,fillIn .6s 1.9s forwards}
+.hand text.l2{animation-delay:.6s,2.4s}
+.hand .u{stroke:var(--red);stroke-width:4;fill:none;stroke-dasharray:420;stroke-dashoffset:420;animation:draw .7s 2.6s forwards}
+.hand .u.b{animation-delay:2.85s}
+.lede{font-size:19px;color:var(--ink2);max-width:520px;margin:14px 0 26px}
+.paths{border-top:2px solid var(--ink)}
+.paths a{display:flex;align-items:baseline;gap:14px;padding:16px 4px;border-bottom:1px solid var(--rule);text-decoration:none;transition:padding .25s,background .25s}
+.paths a:hover{padding-right:14px;background:rgba(180,35,24,.04)}
+.paths .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.paths b{font-family:var(--display);font-size:24px}
+.paths .s{font-size:14px;color:var(--muted)}
+.paths .arr{margin-right:auto;font-size:20px}
+.photo{position:relative;aspect-ratio:4/5;max-width:460px;justify-self:center;width:100%}
+.photo .frame{position:absolute;inset:0;overflow:hidden;border:1px solid var(--ink)}
+.photo .frame img{width:100%;height:100%;object-fit:cover;animation:ken 9s ease-out both}
+.journal{position:absolute;bottom:-28px;left:-34px;width:270px;padding:14px 16px;font-size:14px}
+.journal .r{display:flex;justify-content:space-between;padding:4px 0}
+.journal .k{font-family:var(--mono)}
+.photo .stamp{position:absolute;left:-40px;top:26px;animation-delay:3.2s}
+.bob{position:absolute;animation:bob 3s ease-in-out infinite}
+.sec{padding:90px 0}
+.sec h2{font-family:var(--display);font-size:clamp(34px,5vw,56px);margin:6px 0 34px;line-height:1.15}
+.acc{position:relative;overflow:hidden;border:1px solid var(--ink);background:var(--paper2);text-decoration:none;display:block;transition:transform .35s,box-shadow .35s}
+.acc:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:10px 10px 0 var(--ink);color:inherit}
+.acc .pic{position:relative;aspect-ratio:4/3;overflow:hidden}
+.acc .pic img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.acc .pic img.me{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto}
+.acc .body{padding:20px 22px 24px}
+.acc .num{font-family:var(--mono);font-size:56px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--ink);transition:color .5s}
+.acc:hover .num,.acc.in .num{color:var(--ink)}
+.acc b{display:block;font-family:var(--display);font-size:26px;margin:8px 0 4px}
+.try{background:#ECE6DA;border-block:1px solid var(--ink)}
+.t-acc{max-width:520px}
+.t-acc .head{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--ink)}
+.t-acc .head div{padding:10px 14px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.t-acc .cols{display:grid;grid-template-columns:1fr 1fr;min-height:120px}
+.t-acc .cols>div{padding:14px;display:flex;flex-direction:column;gap:8px}
+.t-acc .cols>div:first-child{border-left:2px solid var(--ink)}
+.drop{border:1.5px dashed var(--muted);border-radius:10px;min-height:52px;display:grid;place-items:center;color:var(--muted);transition:.2s}
+.drop.over{border-color:var(--red);background:rgba(180,35,24,.06)}
+.drop.ok{border-style:solid;border-color:var(--green);color:var(--ink);font-weight:700}
+.pill{cursor:grab;user-select:none;touch-action:none}
+.idx td:first-child{font-family:var(--mono);color:var(--muted);width:50px}
+.live{background:var(--ink);color:var(--paper)}
+.cd{display:flex;gap:10px;direction:ltr;justify-content:flex-end}
+.cd div{min-width:78px;padding:10px;border:1px solid #4a433a;text-align:center}
+.cd b{display:block;font-family:var(--mono);font-size:34px}
+.cd span{font-size:12px;color:#B8AE9C}
+.inv{padding:28px}
+.inv .r{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.inv .dots{flex:1;border-bottom:2px dotted #B8AE9C}
+.foot{border-top:1px solid var(--ink);padding:30px 0 0;overflow:hidden}
+.foot .word{font-family:var(--display);font-weight:700;font-size:clamp(56px,12.5vw,180px);line-height:1;margin:20px 0 -.18em;white-space:nowrap}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.photo{max-width:380px}.journal{left:-10px;width:230px}.photo .stamp{left:-8px}}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><b>المالية ببساطة</b><span>RS—25</span></a>
+  <nav class="nav"><a href="#accounts">الحسابات</a><a href="#try">جرّب حالاً</a><a href="#live">البث المباشر</a><a href="pricing.html">الاشتراك</a></nav>
+  <span class="grow"></span>
+  <span id="authBtns"><a class="link" href="login.html">ادخل حسابك</a>&nbsp;&nbsp;<a class="btn solid sm" href="login.html?mode=signup">افتح حساب ببلاش</a></span>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kicker rise">دفتر رقم 01 · توجيهي · ثقافة مالية 7–11 · جامعة</div>
+    <svg class="hand" viewBox="0 0 560 250" role="img" aria-label="المحاسبة ببساطة">
+      <text x="556" y="105" text-anchor="start" direction="rtl" font-size="104">المحاسبة</text>
+      <text class="l2" x="556" y="220" text-anchor="start" direction="rtl" font-size="104">ببساطة.</text>
+      <path class="u" d="M555 238 Q420 230 250 238"/><path class="u b" d="M548 247 Q420 240 262 246"/>
+    </svg>
+    <p class="lede">دروس مصوّرة قصيرة، ملخصات، واختبارات على نمط أسئلة الوزارة مع شرح كل إجابة. أول درس من كل وحدة ببلاش.</p>
+    <div class="paths">
+      <a href="login.html?mode=signup&amp;track=tawjihi"><span class="n">01</span><b>ح/ التوجيهي</b><span class="s">جيل 2009 · تكميلي 2008</span><span class="arr">←</span></a>
+      <a href="login.html?mode=signup&amp;track=school"><span class="n">02</span><b>ح/ الثقافة المالية</b><span class="s">من السابع للحادي عشر</span><span class="arr">←</span></a>
+      <a href="login.html?mode=signup&amp;track=uni"><span class="n">03</span><b>ح/ الجامعة</b><span class="s">مبادئ المحاسبة 1</span><span class="arr">←</span></a>
+    </div>
+  </div>
+  <div class="photo rise" style="animation-delay:.2s">
+    <div class="frame"><img src="assets/img/sahm-photo.webp" alt="الأستاذ سهم العجارمة" width="900" height="1159" fetchpriority="high"></div>
+    <span class="chip red bob" style="top:-14px;right:30px;background:var(--paper2)">أول درس مجاني</span>
+    <span class="chip bob" style="top:46%;right:-18px;background:var(--ink);color:var(--paper);animation-delay:1s">● بث مباشر</span>
+    <div class="stamp">مُرحَّل ✓</div>
+    <div class="journal sheet">
+      <div class="kicker" style="margin-bottom:6px">دفتر اليومية · قيد رقم 4</div>
+      <div class="r"><span>من ح/ السيارة</span><span class="k" data-count="10000">0</span></div>
+      <div class="r"><span>&nbsp;&nbsp;إلى ح/ البنك</span><span class="k" data-count="10000">0</span></div>
+      <div class="total" style="margin-top:6px"></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="ticker dark"><div class="row display" style="font-size:20px" id="tick1"></div></div>
+<div class="ticker rev" style="background:var(--paper)"><div class="row display" style="font-size:44px;color:transparent;-webkit-text-stroke:1px var(--ink)" id="tick2"></div></div>
+
+<section class="sec" id="accounts"><div class="wrap">
+  <div class="kicker">§ 02 · الحسابات</div>
+  <h2>ثلاث حسابات. واحد إلك.</h2>
+  <div class="grid g3">
+    <a class="acc reveal" href="login.html?mode=signup&amp;track=tawjihi"><div class="pic"><img class="bg" src="assets/img/bg-tawjihi.webp" alt="" loading="lazy"><img class="me" src="assets/img/sahm-cut.webp" alt="" loading="lazy"></div>
+      <div class="body"><div class="num">01</div><b>ح/ التوجيهي</b><div class="muted">الثقافة المالية · جيل 2009 وتكميلي جيل 2008 · 3 وحدات</div><div style="color:var(--red);font-weight:600;margin-top:10px">افتح الحساب ←</div></div></a>
+    <a class="acc reveal" href="login.html?mode=signup&amp;track=school" style="transition-delay:.1s"><div class="pic"><img class="bg" src="assets/img/bg-school.webp" alt="" loading="lazy"><img class="me" src="assets/img/sahm-cut-flip.webp" alt="" loading="lazy"></div>
+      <div class="body"><div class="num">02</div><b>ح/ الثقافة المالية</b><div class="muted">المنهاج الأردني · من السابع للحادي عشر</div><div style="color:var(--red);font-weight:600;margin-top:10px">اختار صفّك ←</div></div></a>
+    <a class="acc reveal" href="login.html?mode=signup&amp;track=uni" style="transition-delay:.2s"><div class="pic"><img class="bg" src="assets/img/bg-uni.webp" alt="" loading="lazy"><img class="me" src="assets/img/sahm-cut.webp" alt="" loading="lazy"></div>
+      <div class="body"><div class="num">03</div><b>ح/ الجامعة</b><div class="muted">مبادئ المحاسبة 1 · من الصفر للقوائم المالية</div><div style="color:var(--red);font-weight:600;margin-top:10px">ابدأ المساق ←</div></div></a>
+  </div>
+</div></section>
+
+<section class="sec try" id="try"><div class="wrap grid g2" style="align-items:center">
+  <div>
+    <div class="kicker">§ 03 · جرّب حالاً</div>
+    <h2>رحّل أول قيد إلك.</h2>
+    <p class="lede">اشترت الشركة سيارة بـ 10,000 دينار ودفعت بشيك. اسحب كل حساب لمكانه، أو اضغطه وبعدها اضغط الجهة.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap" id="pills">
+      <button class="btn pill" draggable="true" data-acc="car">ح/ السيارة</button>
+      <button class="btn pill" draggable="true" data-acc="bank">ح/ البنك</button>
+    </div>
+    <p class="err" id="tryMsg" style="margin-top:12px"></p>
+  </div>
+  <div class="sheet t-acc">
+    <div class="head"><div>مدين · من</div><div>دائن · إلى</div></div>
+    <div class="cols">
+      <div><div class="drop" data-side="dr">اسحب هون</div><div class="mono">10,000</div></div>
+      <div><div class="drop" data-side="cr">اسحب هون</div><div class="mono">10,000</div></div>
+    </div>
+    <div style="padding:0 14px 14px"><div class="total"></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="index"><div class="wrap">
+  <div class="kicker">§ 04 · التوجيهي · الوحدة الأولى</div>
+  <h2 id="idxTitle">فهرس الوحدة الأولى</h2>
+  <table class="ledger idx"><thead><tr><th>رقم</th><th>الدرس</th><th>صفحات الكتاب</th><th>الوصول</th></tr></thead><tbody id="idxBody">
+    <tr><td colspan="4" class="muted">بنحمّل الفهرس…</td></tr></tbody></table>
+  <p class="muted" style="font-size:14px;margin-top:12px">كل درس: فيديو قصير · ملخص · اختبار على نمط الوزارة مع شرح كل إجابة.</p>
+</div></section>
+
+<section class="sec live" id="live"><div class="wrap grid g2" style="align-items:center">
+  <div>
+    <div class="kicker" style="color:#ff8a7a">● على الهواء من داخل المنصة</div>
+    <h2>بث مباشر.</h2>
+    <p class="muted" id="liveTitle">مراجعات قبل الامتحان وحل أسئلة وزارية. البث الجاي بعد:</p>
+    <div class="cd" id="cd"><div><b>--</b><span>ثانية</span></div><div><b>--</b><span>دقيقة</span></div><div><b>--</b><span>ساعة</span></div><div><b>--</b><span>يوم</span></div></div>
+    <p class="muted hidden" id="liveNone">موعد البث الجاي بيعلن قريباً.</p>
+  </div>
+  <div style="aspect-ratio:16/10;border:1px solid #4a433a;display:grid;place-items:center;overflow:hidden;position:relative">
+    <img src="assets/img/sahm-photo.webp" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:.55">
+    <span class="chip" style="position:absolute;top:14px;left:14px;background:var(--red);border-color:var(--red);color:#fff">LIVE</span>
+  </div>
+</div></section>
+
+<section class="sec" id="price"><div class="wrap grid g2" style="align-items:center">
+  <div>
+    <div class="kicker">§ 06 · الاشتراك</div>
+    <h2>المجموع.</h2>
+    <p class="lede">الاشتراك بينربط بحسابك وبيفتح على أي جهاز. الدفع عن طريق CliQ، والبطاقة قريباً.</p>
+  </div>
+  <div class="sheet inv" id="inv">
+    <div class="kicker" style="text-align:center;padding-bottom:10px;border-bottom:1px dashed #B8AE9C">فاتورة · المالية ببساطة</div>
+    <div id="invRows"><div class="r muted">بنحمّل الأسعار…</div></div>
+    <div class="total" style="margin:6px 0 22px"></div>
+    <a class="btn solid block" href="pricing.html">شوف كل الباقات ←</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px">
+    <span class="muted">© المالية ببساطة · الأستاذ سهم هلالات العجارمة</span>
+    <span><a id="wa" href="#" rel="noopener">تواصل معنا</a> · <a href="terms.html">الشروط والخصوصية</a></span>
+  </div>
+  <div class="word" aria-hidden="true">المالية ببساطة</div>
+</div></footer>
+
+<script type="module" src="assets/js/home.js?v=202612200319"></script>
+</body>
+</html>
