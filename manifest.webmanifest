@@ -1,0 +1,22 @@
+{
+  "name": "المالية ببساطة",
+  "short_name": "المالية ببساطة",
+  "description": "دروس قصيرة وملخصات واختبارات على نمط الوزارة: التوجيهي، الثقافة المالية 7–11، ومبادئ المحاسبة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./app.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F0E8",
+  "theme_color": "#16130F",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "دفتري", "url": "./app.html" },
+    { "name": "البث المباشر", "url": "./live.html" }
+  ]
+}

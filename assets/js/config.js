@@ -13,3 +13,7 @@ export const CARD_ENABLED = false;
 // التواصل
 export const WHATSAPP = '962777478595';
 export const SITE_NAME = 'المالية ببساطة';
+
+// Cloudflare Turnstile (حماية التسجيل من البوتات)
+// حط هون «Site Key» من Cloudflare (عام وآمن). خليه فاضي لحد ما تفعّله بسوبابيس.
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAG46AC-Jb1r8eAZ2';

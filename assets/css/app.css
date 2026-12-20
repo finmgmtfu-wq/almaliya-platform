@@ -146,3 +146,9 @@ textarea.input{min-height:110px;resize:vertical}
 @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* شريط تثبيت التطبيق */
+.install{position:fixed;left:12px;right:12px;bottom:96px;z-index:44;display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--paper2);border:1px solid var(--ink);box-shadow:6px 6px 0 var(--ink);animation:rise .5s both;max-width:520px;margin:0 auto}
+.install>div{flex:1;display:flex;flex-direction:column;font-size:14px;line-height:1.5}
+.install>div b{font-size:15px}
+.install .x{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:4px}
