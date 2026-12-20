@@ -32,7 +32,8 @@ async function start() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
 
   // بنك الأسئلة المتاح للطالب (RLS يعيد أسئلة الدروس المفتوحة له فقط)
-  const { data: units } = await sb.from('units').select('id,seq,title').eq('track', 'tawjihi').eq('grade', 12).order('seq');
+  let { data: units, error: uerr } = await sb.from('units').select('id,seq,title').eq('track', 'tawjihi').eq('grade', 12).eq('semester', 1).order('seq');
+  if (uerr) ({ data: units } = await sb.from('units').select('id,seq,title').eq('track', 'tawjihi').eq('grade', 12).order('seq'));
   const { data: lessons } = await sb.from('lessons').select('id,unit_id,seq,title').in('unit_id', (units || []).map(u => u.id)).order('seq');
   const U = new Map((units || []).map(u => [u.id, u]));
   const LK = new Map((lessons || []).map(l => [l.id, `${U.get(l.unit_id)?.seq}.${l.seq}`]));

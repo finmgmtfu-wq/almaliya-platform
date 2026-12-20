@@ -1,14 +1,17 @@
 import { sb, session, profile, here } from './sb.js';
-import { $, $$, esc, priceOf, num, toast, errText, tabbar, GRADE, REGION } from './ui.js';
+import { $, $$, esc, priceOf, num, toast, errText, tabbar, GRADE, REGION, SEM, currentSemester, focusOf } from './ui.js';
 import { CLIQ_ALIAS, CLIQ_NAME, CARD_ENABLED } from './config.js';
 
 const s = await session();
 const p = s ? await profile() : null;
 if (p) tabbar('pricing.html');
 
-const TRACKS = [['t09', 'التوجيهي 2009'], ['t08', 'التكميلي 2008'], ['school', 'الثقافة المالية 7–11'], ['uni', 'الجامعة']];
+const ALL_TRACKS = [['t09', 'التوجيهي 2009', 'tawjihi'], ['t08', 'التكميلي 2008', 'tawjihi'], ['school', 'الثقافة المالية 7–11', 'school'], ['uni', 'الجامعة', 'uni']];
+const FOCUS = focusOf(p);
+const TRACKS = FOCUS ? ALL_TRACKS.filter(t => t[2] === FOCUS) : ALL_TRACKS;
 const qv = new URLSearchParams(location.search).get('v');
-let view = ['t09', 't08', 'school', 'uni'].includes(qv) ? qv : qv === 'tawjihi' ? 't09' : p ? (p.track === 'tawjihi' ? (p.cohort === '2008' ? 't08' : 't09') : p.track) : 't09';
+let view = TRACKS.some(t => t[0] === qv) ? qv : qv === 'tawjihi' ? 't09' : p ? (p.track === 'tawjihi' ? (p.cohort === '2008' ? 't08' : 't09') : p.track) : 't09';
+if (!TRACKS.some(t => t[0] === view)) view = TRACKS[0][0];
 let region = p?.region || 'jo';
 const { data: COURSES } = await sb.from('courses').select('code,title,kind').eq('active', true).order('sort');
 let course = new URLSearchParams(location.search).get('c') || (() => { try { return localStorage.getItem('mb_course'); } catch { return null; } })() || 'acc1';
@@ -19,6 +22,7 @@ const buyers = {};
 for (const pl of plans || []) if (pl.max_buyers) { const { data } = await sb.rpc('plan_buyers', { p_code: pl.code }); buyers[pl.code] = data || 0; }
 
 function seg() {
+  $('#seg').classList.toggle('hidden', TRACKS.length < 2);
   $('#seg').innerHTML = TRACKS.map(([k, l]) => `<button data-k="${k}" class="${k === view ? 'on' : ''}">${l}</button>`).join('');
   $$('#seg button').forEach(b => b.onclick = () => { view = b.dataset.k; chosen = null; draw(); });
 }
@@ -32,7 +36,8 @@ function regBar() {
 }
 const IMGS = new Set(['t09_unit', 't09_full', 't09_first100', 'tk_unit', 'tk_intensive', 'tk_full', 'sc_grade', 'sc_family', 'uni_chapter', 'uni_course', 'uni_midterm']);
 const imgOf = (pl) => IMGS.has(pl.code) ? pl.code : pl.track === 'uni' ? (pl.kind === 'chapter' ? 'uni_chapter' : 'uni_course') : 'uni_course';
-const visible = () => (plans || []).filter(pl => view === 'school' ? pl.track === 'school' : view === 'uni' ? pl.track === 'uni' && (pl.course || 'acc1') === course
+const semNow = currentSemester();
+const visible = () => (plans || []).filter(pl => pl.track === 'uni' || pl.semester == null || pl.semester === semNow || (pl.track === 'tawjihi' && semNow === 2)).filter(pl => view === 'school' ? pl.track === 'school' : view === 'uni' ? pl.track === 'uni' && (pl.course || 'acc1') === course
   : pl.track === 'tawjihi' && pl.cohort === (view === 't08' ? '2008' : '2009'))
   .filter(pl => !(pl.max_buyers && buyers[pl.code] >= pl.max_buyers))
   .filter(pl => !(pl.offer_ends_at && new Date(pl.offer_ends_at) < new Date()));
@@ -55,7 +60,7 @@ function draw() {
       ${pl.badge ? `<span class="badge">${esc(pl.badge)}</span>` : ''}
       <div class="img"><img src="assets/img/plans-clean/${esc(imgOf(pl))}.webp" alt="" loading="lazy"></div>
       <div class="in"><span class="muted" style="font-size:14px;font-weight:600">${esc(pl.tag || '')}</span>
-      <b style="font-size:25px">${esc(pl.title)}</b>
+      <b style="font-size:25px">${esc(pl.title)}${pl.track !== 'uni' && 'semester' in pl ? `<span class="semchip">${pl.semester ? SEM[pl.semester] : 'الفصلان'}</span>` : ''}</b>
       <div class="price"><b>${num(pr.v)}</b><span>${pr.cur}</span>${pl.old_price_jod && pr.code === 'JOD' ? `<s>${num(pl.old_price_jod)}</s>` : ''}</div>
       ${pl.offer_ends_at ? `<span class="timer" data-t="${esc(pl.offer_ends_at)}">ينتهي العرض بعد ${cd(pl.offer_ends_at)}</span>` : ''}
       ${left != null ? `<span class="timer">بقي ${left} من ${pl.max_buyers} مقعدًا</span>` : ''}
@@ -83,6 +88,7 @@ async function checkout() {
   if (chosen.needs_unit) {
     let q = sb.from('units').select('id,seq,title').eq('track', chosen.track).order('seq');
     q = chosen.track === 'uni' ? q.is('grade', null).eq('course', chosen.course || 'acc1') : q.eq('grade', 12);
+    if (chosen.track !== 'uni' && chosen.semester) q = q.eq('semester', chosen.semester);
     const { data: us } = await q;
     sc.innerHTML = `<div class="field"><label for="unitSel">${chosen.track === 'uni' ? 'اختر الفصل' : 'اختر الوحدة'}</label><select class="input" id="unitSel">${(us || []).map(u => `<option value="${u.id}">${u.seq}. ${esc(u.title)}</option>`).join('')}</select></div>`;
   }

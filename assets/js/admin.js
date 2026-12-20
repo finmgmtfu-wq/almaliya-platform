@@ -18,8 +18,9 @@ function go(k) {
   const v = $('#view'); v.innerHTML = '<p class="muted">جارٍ التحميل…</p>';
   ({ home, pay, students, lessons, questions, live, plans })[k]?.(v);
 }
-const planTitle = (c) => { const p = PLANS.find(x => x.code === c); return p ? `${p.title} (${p.track === 'tawjihi' ? (p.cohort === '2008' ? 'التكميلي' : 'التوجيهي 2009') : p.track === 'school' ? '7–11' : 'جامعة'})` : c; };
-const unitLabel = (u) => `${u.track === 'uni' ? 'جامعة/' + (u.course || 'acc1') : u.track === 'school' ? 'الصف ' + GRADE[u.grade] : 'توجيهي'} · ${u.seq}. ${u.title}`;
+const semL = (n) => n === 1 ? 'ف1' : n === 2 ? 'ف2' : 'الفصلان';
+const planTitle = (c) => { const p = PLANS.find(x => x.code === c); return p ? `${p.title} (${p.track === 'tawjihi' ? (p.cohort === '2008' ? 'التكميلي' : 'التوجيهي 2009') : p.track === 'school' ? '7–11' : 'جامعة'}${p.track !== 'uni' && 'semester' in p ? ' · ' + semL(p.semester) : ''})` : c; };
+const unitLabel = (u) => `${u.track === 'uni' ? 'جامعة/' + (u.course || 'acc1') : (u.track === 'school' ? 'الصف ' + GRADE[u.grade] : 'توجيهي') + (u.semester === 2 ? ' · ف2' : ' · ف1')} · ${u.seq}. ${u.title}`;
 const trackSel = (id, val, all = false) => `<select class="input" id="${id}">${all ? `<option value="all" ${val === 'all' ? 'selected' : ''}>الكل</option>` : ''}${Object.entries(TRACK).map(([k, v]) => `<option value="${k}" ${k === val ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
 const localDT = (d) => { if (!d) return ''; const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 16); };
 
@@ -120,8 +121,12 @@ async function lessons(v, unitId) {
   $('#ue').onclick = async () => { const t = prompt('اسم الوحدة:', u.title); if (!t) return; await sb.from('units').update({ title: t }).eq('id', u.id); u.title = t; lessons(v, unitId); };
   $('#un').onclick = async () => {
     const t = prompt('اسم الوحدة الجديدة (في المسار والصف نفسيهما):'); if (!t) return;
+    let semester = u.semester || 1;
+    if (u.track !== 'uni') { const a = prompt('للفصل الأول اكتب 1، وللفصل الثاني اكتب 2:', String(semester)); if (a === null) return; semester = +a === 2 ? 2 : 1; }
     const seq = Math.max(0, ...UNITS.filter(x => x.track === u.track && x.grade === u.grade && (x.course || null) === (u.course || null)).map(x => x.seq)) + 1;
-    const { data, error } = await sb.from('units').insert({ track: u.track, grade: u.grade, seq, title: t, course: u.course || null }).select().single();
+    const row = { track: u.track, grade: u.grade, seq, title: t, course: u.course || null };
+    if ('semester' in u) row.semester = semester;
+    const { data, error } = await sb.from('units').insert(row).select().single();
     if (error) return toast(errText(error), true); UNITS.push(data); lessons(v, data.id);
   };
   $('#ln').onclick = () => lessonForm($('#led'), { unit_id: unitId, seq: (ls?.length || 0) + 1, title: '', published: true, is_free: !(ls?.length) }, () => lessons(v, unitId));
@@ -236,8 +241,8 @@ async function live(v) {
 async function plans(v) {
   const { data } = await sb.from('plans').select('*').order('track').order('cohort').order('sort');
   PLANS = data || [];
-  v.innerHTML = `<p class="muted">عدّل واضغط «احفظ» بنفس السطر. الأسعار بالدولار للجامعة برّا الأردن.</p>
-   <div style="overflow-x:auto"><table class="ledger"><thead><tr><th>الباقة</th><th>د.أ</th><th>قبل الخصم</th><th>$ خليج</th><th>$ شمال أفريقيا</th><th>شارة</th><th>حد المشترين</th><th>ينتهي العرض</th><th>الاشتراك حتى</th><th>فعّالة</th><th></th></tr></thead><tbody>
+  v.innerHTML = `<p class="muted">عدّل واضغط «احفظ» بنفس السطر. الأسعار بالدولار للجامعة برّا الأردن. «الفصل» يحدّد ما تفتحه الباقة للمشترين الجدد؛ اشتراكات من اشترى سابقًا لا تتغيّر.</p>
+   <div style="overflow-x:auto"><table class="ledger"><thead><tr><th>الباقة</th><th>د.أ</th><th>قبل الخصم</th><th>$ خليج</th><th>$ شمال أفريقيا</th><th>شارة</th><th>حد المشترين</th><th>ينتهي العرض</th><th>الاشتراك حتى</th><th>الفصل</th><th>فعّالة</th><th></th></tr></thead><tbody>
    ${PLANS.map(p => `<tr data-c="${esc(p.code)}"><td style="min-width:170px">${esc(planTitle(p.code))}</td>
      <td><input class="input" style="width:80px;min-height:38px" data-f="price_jod" type="number" step="0.5" value="${p.price_jod}"></td>
      <td><input class="input" style="width:80px;min-height:38px" data-f="old_price_jod" type="number" step="0.5" value="${p.old_price_jod ?? ''}"></td>
@@ -247,6 +252,7 @@ async function plans(v) {
      <td><input class="input" style="width:80px;min-height:38px" data-f="max_buyers" type="number" value="${p.max_buyers ?? ''}"></td>
      <td><input class="input" style="min-height:38px" data-f="offer_ends_at" type="datetime-local" value="${localDT(p.offer_ends_at)}"></td>
      <td><input class="input" style="min-height:38px" data-f="access_until" type="datetime-local" value="${localDT(p.access_until)}"></td>
+     <td>${p.track !== 'uni' && 'semester' in p ? `<select class="input" style="min-height:38px;width:110px" data-f="semester"><option value="1" ${p.semester === 1 ? 'selected' : ''}>الأول</option><option value="2" ${p.semester === 2 ? 'selected' : ''}>الثاني</option><option value="" ${p.semester == null ? 'selected' : ''}>الفصلان</option></select>` : '—'}</td>
      <td><input type="checkbox" data-f="active" ${p.active ? 'checked' : ''}></td><td><button class="btn sm solid" data-sv>حفظ</button></td></tr>`).join('')}
    </tbody></table></div>`;
   $$('[data-sv]', v).forEach(b => b.onclick = async () => {
@@ -256,6 +262,7 @@ async function plans(v) {
       if (i.type === 'checkbox') row[f] = i.checked;
       else if (i.type === 'number') row[f] = i.value === '' ? null : +i.value;
       else if (i.type === 'datetime-local') row[f] = i.value ? new Date(i.value).toISOString() : null;
+      else if (f === 'semester') row[f] = i.value === '' ? null : +i.value;
       else row[f] = i.value.trim() || null;
     });
     if (row.price_jod == null) return toast('السعر بالدينار مطلوب.', true);

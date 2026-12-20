@@ -1,5 +1,5 @@
 import { sb } from './sb.js';
-import { $, $$, esc, priceOf, num } from './ui.js';
+import { $, $$, esc, priceOf, num, focusCached } from './ui.js';
 
 const ARROW = '<span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>';
 const PLUS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
@@ -57,7 +57,8 @@ $('#tryReset').onclick = () => {
   const { data } = await sb.from('lessons').select('id,seq,title,unit_id,units(seq,title,track,grade)').eq('is_free', true).order('seq');
   const L = (data || []).filter(l => l.units);
   const pickOne = (t, g) => L.filter(l => l.units.track === t && (g == null || l.units.grade === g)).sort((a, b) => a.units.seq - b.units.seq)[0];
-  const items = [pickOne('tawjihi', 12), pickOne('school', 9) || pickOne('school'), pickOne('uni')].filter(Boolean);
+  const F = focusCached();
+  const items = (F === 'tawjihi' ? [pickOne('tawjihi', 12)] : F === 'school' ? [pickOne('school', 9), pickOne('school', 7), pickOne('school', 11)] : F === 'uni' ? [pickOne('uni')] : [pickOne('tawjihi', 12), pickOne('school', 9) || pickOne('school'), pickOne('uni')]).filter(Boolean);
   const box = $('#cTxt'), imgs = $('#cImgs');
   if (!items.length) { box.innerHTML = '<h3>الدروس المجانية متاحة قريبًا</h3>'; return; }
   const ids = items.map(x => x.id);
@@ -105,7 +106,7 @@ $('#tryReset').onclick = () => {
   const { data } = await sb.from('plans').select('*').in('code', ['sc_family', 't09_full', 'uni_course', 't09_first100']).eq('active', true);
   const by = Object.fromEntries((data || []).map(p => [p.code, p]));
   const off = by.t09_first100;
-  if (off) {
+  if (off && (!focusCached() || focusCached() === 'tawjihi')) {
     const { data: n } = await sb.rpc('plan_buyers', { p_code: 't09_first100' });
     if (!off.max_buyers || (n || 0) < off.max_buyers) {
       const bar = $('#offerBar');
@@ -114,7 +115,8 @@ $('#tryReset').onclick = () => {
     }
   }
   const LBL = { sc_family: 'الثقافة المالية 7–11', t09_full: 'التوجيهي · جيل 2009', uni_course: 'الجامعة' };
-  const cards = ['sc_family', 't09_full', 'uni_course'].map(c => by[c]).filter(Boolean);
+  const F = focusCached();
+  const cards = ['sc_family', 't09_full', 'uni_course'].map(c => by[c]).filter(Boolean).filter(p => !F || p.track === F);
   $('#plans').innerHTML = cards.map(p => {
     const ft = p.code === 't09_full', pr = priceOf(p);
     return `<div class="pl ${ft ? 'ft' : ''} reveal in">${ft && p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}<span class="muted" style="font-size:14px">${esc(LBL[p.code])}</span>

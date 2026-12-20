@@ -95,3 +95,25 @@ export function ministryText(m, year = '2026') {
             : `لم يأتِ من هذا الدرس سؤال في امتحان الوزارة لعام ${year}، لكنّ فهمه أساس للدروس التي تليه.`
   };
 }
+
+// الفصل الدراسي: الثاني من 10 كانون الثاني حتى نهاية آب، والأول من أيلول حتى 9 كانون الثاني.
+export const SEM = { 1: 'الفصل الأول', 2: 'الفصل الثاني' };
+export function currentSemester(d = new Date()) {
+  const m = d.getMonth() + 1, day = d.getDate();
+  return (m === 1 && day >= 10) || (m >= 2 && m <= 8) ? 2 : 1;
+}
+// وحدات فصل معيّن؛ إن لم يُشغَّل ملف 12 بعد في قاعدة البيانات نعامل كل الوحدات على أنها الفصل الأول.
+export async function unitsOf(build, sem) {
+  const r = await build().eq('semester', sem);
+  if (r.error && /semester/.test(r.error.message || '')) return sem === 1 ? await build() : { data: [] };
+  return r;
+}
+export function semSeg(el, sem, onPick) {
+  el.innerHTML = [1, 2].map(n => `<button type="button" data-s="${n}" class="${n === sem ? 'on' : ''}">${SEM[n]}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => onPick(+b.dataset.s));
+}
+
+// مسار الطالب: إذا سجّل الطالب دخوله تختفي عنه المسارات الأخرى. تبقى متاحة عبر رابط خفيّ في التذييل («عرض كل المسارات»).
+export function showAll() { try { return sessionStorage.getItem('mb_all') === '1'; } catch { return false; } }
+export function focusOf(p) { return p && !p.is_admin && !showAll() ? p.track : null; }
+export function focusCached() { if (showAll()) return null; try { return localStorage.getItem('mb_trk') || null; } catch { return null; } }

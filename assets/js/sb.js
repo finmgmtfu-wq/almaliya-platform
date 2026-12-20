@@ -36,6 +36,7 @@ export async function requireAuth({ admin = false } = {}) {
 }
 
 export async function signOut() {
+  try { localStorage.removeItem('mb_trk'); sessionStorage.removeItem('mb_all'); } catch (e) {}
   await sb.auth.signOut();
   location.replace(here('index.html'));
 }

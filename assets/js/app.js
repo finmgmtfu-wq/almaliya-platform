@@ -1,5 +1,5 @@
 import { sb } from './sb.js';
-import { $, $$, esc, tabbar, GRADE, fmtDate, nLessons } from './ui.js';
+import { $, $$, esc, tabbar, GRADE, fmtDate, nLessons, SEM, currentSemester, unitsOf, semSeg } from './ui.js';
 import { ministryText } from './ui.js';
 import { studentContext, setLearner, loadProgress } from './student.js';
 
@@ -32,10 +32,10 @@ async function render() {
   const sub = track === 'tawjihi' ? (p.cohort === '2008' ? 'التوجيهي · التكميلي 2008' : 'التوجيهي · جيل 2009')
     : track === 'school' ? `الثقافة المالية · الصف ${GRADE[ctx.grade]}` : `الجامعة · ${courseTitle}`;
 
-  let uq = sb.from('units').select('id,seq,title,grade').eq('track', track).order('seq');
-  uq = track === 'uni' ? uq.is('grade', null).eq('course', course) : uq.eq('grade', ctx.grade);
+  let sem = currentSemester(); try { const x = +sessionStorage.getItem('mb_sem'); if (x === 1 || x === 2) sem = x; } catch {}
+  const build = () => { const q = sb.from('units').select('id,seq,title,grade').eq('track', track).order('seq'); return track === 'uni' ? q.is('grade', null).eq('course', course) : q.eq('grade', ctx.grade); };
   const [{ data: units }, { data: open }, prog, { data: live }, { data: subs }] = await Promise.all([
-    uq,
+    track === 'uni' ? build() : unitsOf(build, sem),
     sb.rpc('my_open_lessons', { p_track: track }),
     loadProgress(ctx),
     sb.from('live_sessions').select('id,title,starts_at,track').in('track', [track, 'all']).gt('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at').limit(1),
@@ -52,7 +52,8 @@ async function render() {
   const activeSubs = (subs || []).filter(s => !s.ends_at || new Date(s.ends_at) > new Date());
 
   $('#hello').innerHTML = `<span class="kicker">${esc(sub)}</span><h1>أهلًا بك، ${esc(name)}</h1><p>${esc(encourage(done, all.length))}</p>
-    ${track === 'school' ? '<div id="learnerBar" style="margin-top:18px"></div><div class="chips grades" id="grades"></div>' : ''}${track === 'uni' ? '<div class="chips grades" id="courses"></div>' : ''}`;
+    ${track === 'school' ? '<div id="learnerBar" style="margin-top:18px"></div><div class="chips grades" id="grades"></div>' : ''}${track === 'uni' ? '<div class="chips grades" id="courses"></div>' : '<div class="seg sems" id="sems"></div>'}`;
+  if (track !== 'uni') semSeg($('#sems'), sem, (n) => { try { sessionStorage.setItem('mb_sem', n); } catch {} location.reload(); });
   if (track === 'uni') {
     $('#courses').innerHTML = (COURSES || []).map(c => `<button type="button" data-c="${c.code}" class="${c.code === course ? 'on' : ''}">${esc(c.title)}</button>`).join('');
     $$('#courses button').forEach(b => b.onclick = () => { try { localStorage.setItem('mb_course', b.dataset.c); } catch {} location.reload(); });
@@ -88,7 +89,13 @@ async function render() {
   }
 
   const U = $('#units');
-  if (!units?.length) { U.innerHTML = '<div class="card" style="margin-top:20px">نعمل على إعداد دروس هذا المسار، وستُتاح قريبًا.</div>'; return; }
+  if (!units?.length) {
+    U.innerHTML = track !== 'uni' && sem === 2
+      ? '<div class="card soon" style="margin-top:20px"><b style="font-size:19px;color:var(--green)">دروس الفصل الثاني قيد الإعداد</b><p class="muted" style="margin:6px 0 14px">نُعِدّ شروح الفصل الثاني وأسئلته على الطبعة الجديدة، وستُضاف تباعًا. وإلى ذلك الحين راجع دروس الفصل الأول؛ فالمراجعة المبكرة تختصر عليك الكثير.</p><button class="btn solid" id="toS1" type="button">دروس الفصل الأول</button></div>'
+      : '<div class="card" style="margin-top:20px">نعمل على إعداد دروس هذا المسار، وستُتاح قريبًا.</div>';
+    $('#toS1')?.addEventListener('click', () => { try { sessionStorage.setItem('mb_sem', 1); } catch {} location.reload(); });
+    return;
+  }
   const W = track === 'uni' ? 'الفصل' : 'الوحدة';
   U.innerHTML = units.map(u => {
     const ls = all.filter(l => l.unit_id === u.id);
