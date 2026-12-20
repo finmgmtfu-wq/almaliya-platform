@@ -16,8 +16,8 @@ function show() {
   if (!deferred && !ios) return;
   const bar = document.createElement('div');
   bar.id = 'installBar'; bar.className = 'install';
-  bar.innerHTML = `<div><b>ثبّت المنصة على موبايلك</b><span>${ios ? 'اضغط زر المشاركة <b>⎋</b> تحت، بعدها «إضافة إلى الشاشة الرئيسية».' : 'بتفتح كأنها تطبيق، بكبسة وحدة.'}</span></div>
-    ${ios ? '' : '<button class="btn solid sm" id="installGo">ثبّت</button>'}<button class="x" id="installX" aria-label="إغلاق">×</button>`;
+  bar.innerHTML = `<div><b>ثبّت المنصة على هاتفك</b><span>${ios ? 'اضغط زر المشاركة <b>⎋</b> في الأسفل، ثم «إضافة إلى الشاشة الرئيسية».' : 'تفتح كأنها تطبيق، بلمسة واحدة.'}</span></div>
+    ${ios ? '' : '<button class="btn solid sm" id="installGo">تثبيت</button>'}<button class="x" id="installX" aria-label="إغلاق">×</button>`;
   document.body.append(bar);
   document.getElementById('installGo')?.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; bar.remove(); });
   document.getElementById('installX').addEventListener('click', () => { try { localStorage.setItem('mb_install_x', '1'); } catch (e) {} bar.remove(); });

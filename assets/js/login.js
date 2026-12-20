@@ -5,45 +5,67 @@ import { TURNSTILE_SITE_KEY } from './config.js';
 const qs = new URLSearchParams(location.search);
 const next = qs.get('next');
 const safeNext = next && /^[a-z]+\.html(\?[\w=&%-]*)?$/i.test(next) ? next : 'app.html';
-let mode = 'login', forgot = false, bad = 0, busy = false;
-let sel = { t: ['tawjihi', 'school', 'uni'].includes(qs.get('track')) ? qs.get('track') : null, c: '2009' };
+let mode = 'login', step = 2, forgot = false, busy = false;
+const sel = { t: ['tawjihi', 'school', 'uni'].includes(qs.get('track')) ? qs.get('track') : null, c: '2009', g: '9', r: 'jo' };
 const NAMES = { tawjihi: 'التوجيهي', school: 'الثقافة المالية', uni: 'الجامعة' };
+const GR = { 7: 'السابع', 8: 'الثامن', 9: 'التاسع', 10: 'العاشر', 11: 'الحادي عشر' };
+const RG = { jo: 'الأردن', gulf: 'الخليج', na: 'شمال أفريقيا' };
+const ARROW = '<span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>';
 
-// العدّادات بالخلفية
-const col = (seq) => Array.from({ length: 42 }, (_, i) => seq[i % seq.length]).join('<br>');
-$('#odo1').innerHTML = col('0123456789'); $('#odo2').innerHTML = col('5820941736');
-$('#qn').textContent = String(Math.floor(1000 + Math.random() * 8999)).padStart(4, '0');
-
+$('#qn').textContent = String(Math.floor(1000 + Math.random() * 8999));
 session().then(s => { if (s) location.replace(here(safeNext)); });
 
-// العنوان المكتوب بخط اليد — بينعاد رسمه كل ما يتغير
-function title(t) {
-  const svg = $('#htitle'); svg.setAttribute('aria-label', t);
-  svg.innerHTML = `<text x="388" y="60" direction="rtl" text-anchor="start" font-size="${t.length > 12 ? 46 : 54}">${esc(t)}</text>`;
+const show = (id, on) => $(id).classList.toggle('hidden', !on);
+function trackName() {
+  if (!sel.t) return '';
+  if (sel.t === 'tawjihi') return sel.c === '2008' ? 'التوجيهي · التكميلي 2008' : 'التوجيهي · جيل 2009';
+  if (sel.t === 'school') return `الثقافة المالية · ${GR[sel.g]}`;
+  return `الجامعة · ${RG[sel.r]}`;
 }
 
-function setMode(m) {
-  mode = m; forgot = false;
-  $('#mLogin').classList.toggle('on', m === 'login'); $('#mSignup').classList.toggle('on', m === 'signup');
-  $('#signupOnly').classList.toggle('hidden', m !== 'signup');
-  $('#passF').classList.remove('hidden'); $('#google').classList.remove('hidden');
-  title(m === 'login' ? 'ادخل حسابك.' : 'افتح حسابك.');
-  $('#go').textContent = m === 'login' ? 'رحّل وادخل' : 'رحّل وافتح الحساب';
-  $('#forgot').textContent = 'نسيت كلمة السر؟';
-  $('#pass').autocomplete = m === 'login' ? 'current-password' : 'new-password';
-  $('#err').textContent = ''; clearBad(); syncT();
+// يرسم الشاشة حسب الوضع (دخول / حساب جديد / نسيت) والخطوة
+function render() {
+  const su = mode === 'signup';
+  $('#mLogin').classList.toggle('on', !su); $('#mSignup').classList.toggle('on', su);
+  show('#steps', su && !forgot); show('#s1', su && step === 1 && !forgot); show('#s2', !su || step === 2 || forgot);
+  $('#st2').classList.toggle('on', su && step === 2);
+  show('#picked', su && step === 2 && !forgot && !!sel.t);
+  show('#nameF', su && !forgot); show('#phoneF', su && !forgot);
+  show('#passF', !forgot); show('#google', !forgot); show('#orLine', !forgot);
+  show('#forgotRow', !su && !forgot); show('#backLogin', forgot);
+  if (sel.t) { $('#pkName').textContent = trackName(); $('#pkImg').src = `assets/img/paths/${sel.t}.webp`; }
+  const T = forgot ? ['نسيت كلمة المرور؟', 'اكتب بريدك الإلكتروني، وسنرسل إليك رابطًا لتعيين كلمة مرور جديدة.', 'أرسل الرابط']
+    : su ? (step === 1 ? ['أنشئ حسابك مجانًا', 'اختر مسارك لنعرض لك دروسه وباقاته.', ''] : ['بقيت خطوة واحدة', 'أدخل بياناتك، ثم نفتح لك دفترك.', 'إنشاء الحساب'])
+    : ['أهلًا بعودتك', 'سجّل الدخول وتابع من حيث توقّفت.', 'تسجيل الدخول'];
+  $('#ttl').textContent = T[0]; $('#lede').textContent = T[1]; if (T[2]) $('#goT').textContent = T[2];
+  $('#sideT').textContent = forgot ? 'نعيد إليك حسابك.' : su ? 'افتح حسابًا جديدًا.' : 'لكلّ قيدٍ طرفان.';
+  $('#sideP').textContent = forgot ? 'يكفي البريد هذه المرة، ويبقى الجانب الدائن بانتظار كلمة المرور الجديدة.' : 'البريد الإلكتروني في الجانب المدين، وكلمة المرور في الجانب الدائن. حين يتوازن الطرفان، تدخل.';
+  $('#pass').autocomplete = su ? 'new-password' : 'current-password';
+  $('#err').textContent = ''; $('#err1').textContent = ''; clearBad(); syncT();
 }
+function setMode(m) { mode = m; forgot = false; step = m === 'signup' ? 1 : 2; render(); }
 $('#mLogin').onclick = () => setMode('login');
 $('#mSignup').onclick = () => setMode('signup');
 
-function pickType(t, c) {
-  sel = { t, c: c || sel.c };
-  $$('#types button').forEach(b => b.classList.toggle('on', b.dataset.t === t && (t !== 'tawjihi' || b.dataset.c === sel.c)));
-  $('#gradeF').classList.toggle('hidden', t !== 'school');
-  $('#regionF').classList.toggle('hidden', t !== 'uni');
+// خطوة 1: المسار
+function pick(t) {
+  sel.t = t;
+  $$('#tracks .tk').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  show('#subT', t === 'tawjihi'); show('#subS', t === 'school'); show('#subU', t === 'uni');
+  $('#err1').textContent = '';
 }
-$$('#types button').forEach(b => b.onclick = () => pickType(b.dataset.t, b.dataset.c));
-if (sel.t) pickType(sel.t, sel.c);
+$$('#tracks .tk').forEach(b => b.onclick = () => pick(b.dataset.t));
+for (const [box, key] of [['#cohort', 'c'], ['#grade', 'g'], ['#region', 'r']])
+  $$(box + ' button').forEach(b => b.onclick = () => { sel[key] = b.dataset.v; $$(box + ' button').forEach(x => x.classList.toggle('on', x === b)); });
+if (sel.t) pick(sel.t);
+$('#next1').onclick = () => {
+  if (!sel.t) { $('#err1').textContent = 'اختر مسارك أولًا: التوجيهي، أو الثقافة المالية، أو الجامعة.'; return; }
+  step = 2; render(); $('#name').focus();
+};
+$('#pkBack').onclick = () => { step = 1; render(); };
+
+// إظهار كلمة السر
+$('#eye').onclick = () => { const p = $('#pass'); p.type = p.type === 'password' ? 'text' : 'password'; $('#eye').setAttribute('aria-label', p.type === 'password' ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور'); };
 
 // حساب T حيّ: البريد مدين، كلمة السر دائن
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -51,45 +73,44 @@ let lastLen = 0;
 function syncT() {
   const e = $('#email').value.trim(), p = $('#pass').value;
   const eOk = emailOk(e), pOk = forgot || p.length >= 8;
-  $('#drv').innerHTML = `<span style="color:${eOk ? 'var(--ink)' : (e ? 'var(--ink2)' : 'var(--muted)')}">${esc(e)}</span><span class="caret">|</span>`;
+  $('#drv').innerHTML = `<span style="color:${eOk ? 'var(--ink)' : (e ? 'var(--mut)' : '#9AA79C')}">${esc(e)}</span><span class="caret">|</span>`;
   const crv = $('#crv');
-  if (forgot) crv.innerHTML = '<span style="color:var(--muted);letter-spacing:0;font-size:12px">—</span>';
-  else if (p.length < lastLen || p.length === 0) crv.innerHTML = Array.from({ length: Math.min(p.length, 16) }, () => `<span style="animation:none;color:${pOk ? 'var(--ink)' : 'var(--muted)'}">●</span>`).join('');
+  if (forgot) crv.innerHTML = '<span style="animation:none;color:#9AA79C;letter-spacing:0">—</span>';
+  else if (p.length < lastLen || p.length === 0 || !crv.children.length && p.length > 1) crv.innerHTML = Array.from({ length: Math.min(p.length, 16) }, () => '<span style="animation:none">●</span>').join('');
   else for (let i = crv.children.length; i < Math.min(p.length, 16); i++) crv.insertAdjacentHTML('beforeend', '<span>●</span>');
-  $$('#crv span').forEach(s => s.style.color = pOk ? 'var(--ink)' : 'var(--muted)');
+  $$('#crv span').forEach(s => s.style.color = pOk ? 'var(--ink)' : '#9AA79C');
   lastLen = p.length;
   $('#drn').textContent = e.length; $('#crn').textContent = forgot ? '—' : p.length;
-  $('#drn').style.color = eOk ? 'var(--green)' : 'var(--muted)'; $('#crn').style.color = pOk ? 'var(--green)' : 'var(--muted)';
+  $('#drn').classList.toggle('ok', eOk); $('#crn').classList.toggle('ok', pOk);
   $('#tcard').classList.toggle('ok', eOk && pOk);
 }
 $('#email').oninput = () => { clearBad(); syncT(); };
 $('#pass').oninput = () => { clearBad(); syncT(); };
-syncT();
-if (qs.get('mode') === 'signup') setMode('signup');
 
-function clearBad() { $('#tcard .bad-stamp')?.remove(); }
-function fail(msg) {
+function clearBad() { $('#tcard .bad-stamp')?.remove(); $$('.input.bad').forEach(i => i.classList.remove('bad')); }
+function fail(msg, field) {
   $('#err').textContent = msg;
   clearBad();
+  if (field) $(field).classList.add('bad');
   $('#tcard').insertAdjacentHTML('beforeend', '<div class="bad-stamp">غير متوازن</div>');
-  const a = $('#auth'); a.classList.remove('shakeA', 'shakeB'); void a.offsetWidth; a.classList.add(++bad % 2 ? 'shakeA' : 'shakeB');
+  for (const el of [$('#auth'), $('#tcard')]) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
   resetCaptcha();
 }
 function stamp() {
   clearBad();
-  const t = $('#tcard'); t.classList.remove('thud'); void t.offsetWidth; t.classList.add('thud');
+  const t = $('#tcard'); t.classList.remove('thud', 'shake'); void t.offsetWidth; t.classList.add('thud');
   t.insertAdjacentHTML('beforeend', '<div class="seal"><div class="rg"></div><div class="st">مُرحَّل<br>✓</div></div>');
 }
 function welcome({ big, line, href, label }) {
   const w = document.createElement('div'); w.className = 'welcome';
-  w.innerHTML = `<div class="in"><span class="mono" style="font-size:12px;color:#B8AE9C">قيد رقم ${$('#qn').textContent} · مُرحَّل</span>
-    <b class="big">${big}</b><span style="font-size:16px;line-height:1.8;color:#CFC7B8">${line}</span>
-    ${href ? `<a class="go" href="${href}">${label} ←</a>` : ''}<button class="back" type="button">رجّعني لشاشة الدخول</button></div>`;
+  w.innerHTML = `<div class="in"><span class="k">قيد رقم ${$('#qn').textContent} · مُرحَّل</span>
+    <b class="big">${big}</b><span class="l">${line}</span>
+    ${href ? `<a class="cta" href="${href}" style="align-self:flex-start">${label} ${ARROW}</a>` : ''}<button class="back" type="button" style="align-self:flex-start">العودة إلى شاشة الدخول</button></div>`;
   document.body.append(w);
   w.querySelector('.back').onclick = () => { w.remove(); $('#tcard .seal')?.remove(); };
 }
 
-// Turnstile (حماية من البوتات) — بيشتغل بس لما تحط مفتاح الموقع بـ config.js
+// Turnstile (حماية من البوتات)
 let captchaId = null, captchaToken = null;
 function resetCaptcha() { if (captchaId != null && window.turnstile) { window.turnstile.reset(captchaId); captchaToken = null; } }
 if (TURNSTILE_SITE_KEY) {
@@ -107,54 +128,50 @@ $('#form').onsubmit = async (e) => {
   e.preventDefault();
   if (busy) return;
   const email = $('#email').value.trim(), pass = $('#pass').value, btn = $('#go');
-  if (!emailOk(email)) return fail('اكتب بريد إلكتروني صحيح.');
-  if (TURNSTILE_SITE_KEY && !captchaToken) return fail('استنى لحظة لحتى يخلص التحقق تحت، وجرّب مرة ثانية.');
+  if (mode === 'signup' && !forgot && $('#name').value.trim().length < 3) return fail('اكتب اسمك.', '#name');
+  if (!emailOk(email)) return fail('اكتب بريدًا إلكترونيًا صحيحًا.', '#email');
+  if (!forgot && pass.length < 8) return fail('يجب ألّا تقلّ كلمة المرور عن 8 أحرف.', '#pass');
+  if (TURNSTILE_SITE_KEY && !captchaToken) return fail('انتظر لحظة حتى يكتمل التحقّق، ثم حاول مرة أخرى.');
   busy = true; btn.disabled = true;
   try {
     if (forgot) {
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: here('reset.html'), ...cap() });
       if (error) throw error;
-      stamp(); setTimeout(() => welcome({ big: 'شيّك بريدك.', line: 'بعتنالك رابط تغيّر فيه كلمة السر. إذا ما وصل خلال دقيقتين، شيّك على Spam.' }), 700);
-    } else if (pass.length < 8) {
-      throw new Error('__short');
+      stamp(); setTimeout(() => welcome({ big: 'تفقّد بريدك.', line: 'أرسلنا إليك رابطًا لتغيير كلمة المرور. إن لم يصلك خلال دقيقتين، فتفقّد مجلّد الرسائل غير المرغوب فيها (Spam).' }), 700);
     } else if (mode === 'login') {
       const { error } = await sb.auth.signInWithPassword({ email, password: pass, options: cap() });
       if (error) throw error;
       stamp(); setTimeout(() => location.replace(here(safeNext)), 950);
     } else {
+      if (!sel.t) { step = 1; render(); throw new Error('__type'); }
       const name = $('#name').value.trim();
-      if (name.length < 3) throw new Error('__name');
-      if (!sel.t) throw new Error('__type');
       const data = { full_name: name, track: sel.t, phone: $('#phone').value.trim() || null };
       if (sel.t === 'tawjihi') data.cohort = sel.c;
-      if (sel.t === 'school') data.grade = $('#grade').value;
-      if (sel.t === 'uni') data.region = $('#region').value;
-      const { data: res, error } = await sb.auth.signUp({ email, password: pass, options: { data, emailRedirectTo: here('app.html'), ...cap() } });
+      if (sel.t === 'school') data.grade = sel.g;
+      if (sel.t === 'uni') data.region = sel.r;
+      const { data: res, error } = await sb.auth.signUp({ email, password: pass, options: { data, emailRedirectTo: here(safeNext), ...cap() } });
       if (error) throw error;
       if (res.user && res.user.identities && res.user.identities.length === 0) throw new Error('already registered');
-      const nm = sel.t === 'tawjihi' ? (sel.c === '2008' ? 'التوجيهي · تكميلي' : 'التوجيهي · جيل 2009') : NAMES[sel.t];
       stamp();
       setTimeout(() => res.session
-        ? welcome({ big: 'أهلاً فيك.<br>دفترك جاهز.', line: `${esc(name.split(' ')[0])}، فتحنالك ح/ ${esc(nm)}. أول درس من كل وحدة مفتوح إلك ببلاش.`, href: 'app.html', label: `ادخل ح/ ${esc(NAMES[sel.t])}` })
-        : welcome({ big: 'ضايل خطوة.', line: `بعتنا رسالة تفعيل على <span dir="ltr">${esc(email)}</span>. اضغط الرابط اللي فيها وبتدخل على دفترك على طول. إذا ما وصلت خلال دقيقتين، شيّك على Spam.` }), 800);
+        ? welcome({ big: 'أهلًا بك.<br>دفترك جاهز.', line: `${esc(name.split(' ')[0])}، فتحنا لك حساب ${esc(trackName())}. الدرس الأول من كل وحدة متاح لك مجانًا، فابدأ خطوتك الأولى.`, href: safeNext, label: 'ادخل دفترك' })
+        : welcome({ big: 'بقيت خطوة.', line: `أرسلنا رسالة تفعيل إلى <span dir="ltr">${esc(email)}</span>. اضغط الرابط الذي فيها لتدخل إلى دفترك مباشرة. إن لم تصلك خلال دقيقتين، فتفقّد مجلّد Spam.` }), 800);
     }
   } catch (err) {
     const m = err.message;
-    fail(m === '__short' ? 'كلمة السر لازم تكون 8 أحرف على الأقل.' : m === '__name' ? 'اكتب اسمك.' : m === '__type' ? 'اختار حسابك: توجيهي، ثقافة مالية، أو جامعة.' : /captcha/i.test(m) ? 'التحقق من إنك مش روبوت ما زبط — جرّب مرة ثانية.' : errText(err));
+    if (m === '__type') $('#err1').textContent = 'اختر مسارك أولًا.';
+    else fail(/captcha/i.test(m) ? 'لم ينجح التحقّق من أنك لست روبوتًا، حاول مرة أخرى.' : errText(err));
   }
   busy = false; btn.disabled = false;
 };
 
-$('#forgot').onclick = () => {
-  forgot = !forgot; clearBad();
-  $('#passF').classList.toggle('hidden', forgot); $('#signupOnly').classList.toggle('hidden', forgot || mode !== 'signup'); $('#google').classList.toggle('hidden', forgot);
-  title(forgot ? 'نسيت كلمة السر؟' : (mode === 'login' ? 'ادخل حسابك.' : 'افتح حسابك.'));
-  $('#go').textContent = forgot ? 'ابعتلي رابط' : (mode === 'login' ? 'رحّل وادخل' : 'رحّل وافتح الحساب');
-  $('#forgot').textContent = forgot ? 'رجوع للدخول' : 'نسيت كلمة السر؟';
-  syncT();
-};
+$('#forgot').onclick = () => { forgot = true; render(); $('#email').focus(); };
+$('#back').onclick = () => { forgot = false; render(); };
 
 $('#google').onclick = async () => {
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here(safeNext) } });
   if (error) fail(errText(error));
 };
+
+if (qs.get('mode') === 'signup') { mode = 'signup'; step = 1; }
+render();

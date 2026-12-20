@@ -1,97 +1,125 @@
-import { sb, session } from './sb.js';
-import { $, $$, esc, reveals, priceOf, num } from './ui.js';
-import { WHATSAPP } from './config.js';
+import { sb } from './sb.js';
+import { $, $$, esc, priceOf, num } from './ui.js';
 
-$('#wa').href = `https://wa.me/${WHATSAPP}`;
+const ARROW = '<span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>';
+const PLUS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const GR = { 7: 'السابع', 8: 'الثامن', 9: 'التاسع', 10: 'العاشر', 11: 'الحادي عشر', 12: 'الثاني عشر' };
 
-// لو داخل، غيّر الأزرار
-session().then(s => {
-  if (s) $('#authBtns').innerHTML = '<a class="btn solid sm" href="app.html">افتح دفتري ←</a>';
-});
+// ===== الأسئلة المتكرّرة =====
+const FAQ = [
+  ['كيف أشترك وأدفع؟', 'تختار باقتك، ثم تحوّل المبلغ عبر CliQ وترفع صورة الإيصال، فنفعّل اشتراكك خلال ساعات. وسيتوفّر الدفع بالبطاقة قريبًا.'],
+  ['هل توجد دروس مجانية؟', 'نعم. الدرس الأول من كل وحدة متاح للجميع مع ملخّصه واختباره، حتى قبل إنشاء حساب.'],
+  ['على كم جهاز أستطيع الدخول؟', 'يفتح حسابك على أيّ جهاز، غير أنّ كلّ ملف طالب يعمل على جهاز واحد في الوقت نفسه.'],
+  ['هل الشرح وفق المنهاج الجديد؟', 'الدروس مبنيّة على أحدث طبعة من كتب المنهاج الأردني، ودروس التكميلي مبنيّة على طبعة 2025 الخاصّة به.'],
+  ['ماذا أفعل إذا لم أفهم فكرة ما؟', 'هذا جزء طبيعي من التعلّم. أعد مشاهدة الفيديو، واقرأ شرح الإجابات في الاختبار، ثم احضر البثّ المباشر لنحلّ أسئلتك معًا.']
+];
+$('#faq').innerHTML = FAQ.map(([q, a], i) => `<div class="q${i === 0 ? ' open' : ''}"><button type="button" aria-expanded="${i === 0}">${esc(q)}<i>${PLUS}</i></button><div class="a"><div>${esc(a)}</div></div></div>`).join('');
+$$('#faq .q button').forEach(b => b.onclick = () => { const q = b.parentElement; const o = q.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
 
-// الأشرطة المتحركة
-const words = ['القيد المزدوج', 'دفتر اليومية', 'دفتر الأستاذ', 'ميزان المراجعة', 'القوائم المالية', 'التحليل المالي', 'البنك المركزي', 'الاستثمار', 'الميزانية الشخصية', 'دراسة الجدوى'];
-const row = (arr, sep) => arr.map(w => `<span>${esc(w)}</span><span style="color:var(--red)">${sep}</span>`).join('');
-$('#tick1').innerHTML = row([...words, ...words], '✦');
-$('#tick2').innerHTML = row(Array(10).fill('مدين = دائن'), '');
-
-// عدّاد الأرقام
-$$('[data-count]').forEach(el => {
-  const to = +el.dataset.count, t0 = performance.now() + 1200, d = 1400;
-  const step = (t) => {
-    const k = Math.min(1, Math.max(0, (t - t0) / d));
-    el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US');
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-});
-
-reveals();
-$$('.acc').forEach(a => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { a.classList.add('in'); o.disconnect(); } }, { threshold: .5 }).observe(a));
-
-// جرّب حالاً: سحب وإفلات، أو ضغط ثم ضغط
+// ===== جرّب بنفسك: سحب وإفلات، أو ضغط ثم ضغط =====
 const answer = { car: 'dr', bank: 'cr' };
 const label = { car: 'ح/ السيارة', bank: 'ح/ البنك' };
-let picked = null;
-const placed = {};
+let picked = null; const placed = {};
+const msg = $('#tryMsg');
+function say(t, c) { msg.textContent = t; msg.style.color = c; }
 function place(acc, side, dropEl) {
-  const msg = $('#tryMsg');
+  if (!acc || placed[acc]) return;
   if (answer[acc] !== side) {
-    dropEl.classList.add('shake'); setTimeout(() => dropEl.classList.remove('shake'), 500);
-    msg.style.color = 'var(--red)';
-    msg.textContent = acc === 'car' ? 'السيارة دخلت للشركة — الأصل اللي بيزيد بيكون مدين.' : 'البنك طلع منه المبلغ — الأصل اللي بينقص بيكون دائن.';
+    dropEl.classList.remove('shake'); void dropEl.offsetWidth; dropEl.classList.add('shake');
+    say(acc === 'car' ? 'فكّر مرة أخرى: السيارة دخلت إلى الشركة، والأصل الذي يزيد يُسجَّل في الجانب المدين.' : 'اقتربت! المبلغ خرج من البنك، والأصل الذي ينقص يُسجَّل في الجانب الدائن.', 'var(--orange2)');
     return;
   }
   dropEl.textContent = (side === 'dr' ? 'من ' : 'إلى ') + label[acc];
   dropEl.classList.add('ok'); placed[acc] = true;
-  $(`.pill[data-acc="${acc}"]`).disabled = true;
-  if (placed.car && placed.bank) { msg.style.color = 'var(--green)'; msg.textContent = 'مزبوط! القيد متوازن: مدين 10,000 = دائن 10,000 ✓'; }
-  else { msg.style.color = 'var(--ink2)'; msg.textContent = 'تمام، كمّل الطرف الثاني.'; }
+  $(`.acc-pill[data-acc="${acc}"]`).disabled = true; $(`.acc-pill[data-acc="${acc}"]`).style.opacity = .4;
+  if (placed.car && placed.bank) { say('أحسنت! القيد متوازن: مدين 10,000 = دائن 10,000. هكذا يفكّر المحاسب.', 'var(--green)'); $('#tTotal').style.opacity = 1; }
+  else say('خطوة صحيحة، أكمل الطرف الآخر.', 'var(--green)');
 }
-$$('.pill').forEach(p => {
-  p.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', p.dataset.acc); });
-  p.addEventListener('click', () => { picked = p.dataset.acc; $$('.pill').forEach(x => x.classList.toggle('solid', x === p)); });
+$$('.acc-pill').forEach(p => {
+  p.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', p.dataset.acc));
+  p.addEventListener('click', () => { picked = p.dataset.acc; $$('.acc-pill').forEach(x => x.classList.toggle('on', x === p)); });
 });
 $$('.drop').forEach(d => {
   d.addEventListener('dragover', e => { e.preventDefault(); d.classList.add('over'); });
   d.addEventListener('dragleave', () => d.classList.remove('over'));
   d.addEventListener('drop', e => { e.preventDefault(); d.classList.remove('over'); place(e.dataTransfer.getData('text/plain'), d.dataset.side, d); });
-  d.addEventListener('click', () => { if (picked) { place(picked, d.dataset.side, d); picked = null; $$('.pill').forEach(x => x.classList.remove('solid')); } });
+  d.addEventListener('click', () => { if (picked) { place(picked, d.dataset.side, d); picked = null; $$('.acc-pill').forEach(x => x.classList.remove('on')); } });
 });
+$('#tryReset').onclick = () => {
+  for (const k in placed) delete placed[k];
+  $$('.drop').forEach(d => { d.classList.remove('ok'); d.textContent = 'أفلت الحساب هنا'; });
+  $$('.acc-pill').forEach(p => { p.disabled = false; p.style.opacity = 1; p.classList.remove('on'); });
+  $('#tTotal').style.opacity = .2; say('لا تقلق من الخطأ؛ كلّ محاولة تقرّبك من الفهم.', 'var(--mut)');
+};
 
-// فهرس الوحدة الأولى من قاعدة البيانات
+// ===== دروس مجانية (من قاعدة البيانات) =====
 (async () => {
-  const { data: unit } = await sb.from('units').select('id,title').eq('track', 'tawjihi').eq('grade', 12).eq('seq', 1).maybeSingle();
-  const body = $('#idxBody');
-  if (!unit) { body.innerHTML = '<tr><td colspan="4" class="muted">الفهرس بيظهر قريباً.</td></tr>'; return; }
-  $('#idxTitle').textContent = 'فهرس الوحدة الأولى: ' + unit.title;
-  const { data: ls } = await sb.from('lessons').select('id,seq,title,pages,is_free').eq('unit_id', unit.id).order('seq');
-  body.innerHTML = (ls || []).map(l => `<tr class="reveal"><td>1.${l.seq}</td><td><a href="lesson.html?id=${l.id}" style="text-decoration:none;font-weight:600">${esc(l.title)}</a></td>
-    <td class="mono muted">${l.pages ? 'ص ' + esc(l.pages) : ''}</td><td>${l.is_free ? '<span class="tag-free">مجاني</span>' : '<span class="muted" style="font-size:13px">للمشتركين</span>'}</td></tr>`).join('');
-  reveals();
+  const { data } = await sb.from('lessons').select('id,seq,title,unit_id,units(seq,title,track,grade)').eq('is_free', true).order('seq');
+  const L = (data || []).filter(l => l.units);
+  const pickOne = (t, g) => L.filter(l => l.units.track === t && (g == null || l.units.grade === g)).sort((a, b) => a.units.seq - b.units.seq)[0];
+  const items = [pickOne('tawjihi', 12), pickOne('school', 9) || pickOne('school'), pickOne('uni')].filter(Boolean);
+  const box = $('#cTxt'), imgs = $('#cImgs');
+  if (!items.length) { box.innerHTML = '<h3>الدروس المجانية متاحة قريبًا</h3>'; return; }
+  const ids = items.map(x => x.id);
+  const { data: C } = await sb.from('lesson_content').select('lesson_id,outcomes').in('lesson_id', ids);
+  const OC = new Map((C || []).map(c => [c.lesson_id, Array.isArray(c.outcomes) ? c.outcomes : []]));
+  const meta = (l) => {
+    const u = l.units;
+    const who = u.track === 'tawjihi' ? 'التوجيهي' : u.track === 'school' ? `الصف ${GR[u.grade] || ''}` : 'الجامعة';
+    const unitW = u.track === 'uni' ? 'الفصل' : 'الوحدة';
+    const oc = OC.get(l.id)?.[0];
+    return { img: `assets/img/paths/${u.track}.webp`, kick: `درس مجاني · ${who}`, title: l.title,
+      desc: oc ? `من أهداف الدرس: ${oc}` : `الدرس الأول من ${unitW} «${u.title}»: شرح مصوّر، وملخّص، واختبار قصير مع شرح كل إجابة.` };
+  };
+  const M = items.map(meta);
+  imgs.innerHTML = M.map((m, i) => `<img src="${m.img}" alt="" style="opacity:${i ? 0 : 1}" ${i ? 'loading="lazy"' : ''}>`).join('');
+  let k = 0, timer;
+  const show = (n) => {
+    k = (n + M.length) % M.length; const m = M[k];
+    $$('#cImgs img').forEach((im, i) => { im.style.opacity = i === k ? 1 : 0; im.classList.toggle('on', i === k); });
+    box.innerHTML = `<div class="fade" style="display:flex;flex-direction:column;gap:16px"><span class="kicker">${esc(m.kick)}</span><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p>
+      <a class="cta sm" style="align-self:flex-start" href="lesson.html?id=${items[k].id}">افتح الدرس ${ARROW}</a></div>`;
+    $('#cCnt').textContent = `${k + 1} / ${M.length}`;
+    clearInterval(timer); timer = setInterval(() => show(k + 1), 7000);
+  };
+  $('#cNext').onclick = () => show(k + 1); $('#cPrev').onclick = () => show(k - 1);
+  show(0);
 })();
 
-// البث الجاي
+// ===== البث القادم =====
 (async () => {
   const { data } = await sb.from('live_sessions').select('title,starts_at').gt('starts_at', new Date().toISOString()).order('starts_at').limit(1);
   const next = data?.[0];
   if (!next) { $('#cd').classList.add('hidden'); $('#liveNone').classList.remove('hidden'); return; }
-  $('#liveTitle').textContent = next.title + ' — البث الجاي بعد:';
-  const t = new Date(next.starts_at).getTime();
-  const b = $$('#cd b');
+  $('#liveTitle').textContent = `${next.title}. يبدأ البثّ القادم بعد:`;
+  const t = new Date(next.starts_at).getTime(), b = $$('#cd b');
   const tick = () => {
-    let s = Math.max(0, Math.floor((t - Date.now()) / 1000));
-    const v = [s % 60, Math.floor(s / 60) % 60, Math.floor(s / 3600) % 24, Math.floor(s / 86400)];
-    v.forEach((x, i) => b[i].textContent = String(x).padStart(2, '0'));
+    const s = Math.max(0, Math.floor((t - Date.now()) / 1000));
+    [s % 60, Math.floor(s / 60) % 60, Math.floor(s / 3600) % 24, Math.floor(s / 86400)].forEach((x, i) => b[i].textContent = String(x).padStart(2, '0'));
   };
   tick(); setInterval(tick, 1000);
 })();
 
-// الفاتورة
+// ===== الباقات + شريط العرض =====
 (async () => {
-  const { data } = await sb.from('plans').select('*').in('code', ['t09_full', 'sc_family', 'uni_course']);
-  const order = { t09_full: 'توجيهي · المسار كامل', sc_family: 'الثقافة المالية 7–11 · العائلة', uni_course: 'جامعة · مبادئ المحاسبة 1' };
-  const rows = (data || []).sort((a, b) => Object.keys(order).indexOf(a.code) - Object.keys(order).indexOf(b.code));
-  $('#invRows').innerHTML = rows.map(p => { const pr = priceOf(p); return `<div class="r"><b class="display" style="font-size:20px">${esc(order[p.code])}</b><span class="dots"></span><span class="mono">${num(pr.v)} ${pr.cur}</span></div>`; }).join('')
-    || '<div class="r muted">الأسعار بتظهر قريباً.</div>';
+  const { data } = await sb.from('plans').select('*').in('code', ['sc_family', 't09_full', 'uni_course', 't09_first100']).eq('active', true);
+  const by = Object.fromEntries((data || []).map(p => [p.code, p]));
+  const off = by.t09_first100;
+  if (off) {
+    const { data: n } = await sb.rpc('plan_buyers', { p_code: 't09_first100' });
+    if (!off.max_buyers || (n || 0) < off.max_buyers) {
+      const bar = $('#offerBar');
+      bar.innerHTML = `باب التسجيل مفتوح: عرض أول ${off.max_buyers || ''} مشترك من جيل 2009 بـ ${num(off.price_jod)} د.أ${off.old_price_jod ? ` بدلًا من ${num(off.old_price_jod)}` : ''}<a href="pricing.html">اطّلع على العرض</a>`;
+      bar.classList.remove('hidden');
+    }
+  }
+  const LBL = { sc_family: 'الثقافة المالية 7–11', t09_full: 'التوجيهي · جيل 2009', uni_course: 'الجامعة' };
+  const cards = ['sc_family', 't09_full', 'uni_course'].map(c => by[c]).filter(Boolean);
+  $('#plans').innerHTML = cards.map(p => {
+    const ft = p.code === 't09_full', pr = priceOf(p);
+    return `<div class="pl ${ft ? 'ft' : ''} reveal in">${ft && p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ''}<span class="muted" style="font-size:14px">${esc(LBL[p.code])}</span>
+      <h3 style="font-size:24px">${esc(p.title)}</h3><div class="pr"><b>${num(pr.v)}</b><span>${pr.cur}</span>${p.old_price_jod ? `<s>${num(p.old_price_jod)}</s>` : ''}</div>
+      <ul>${(p.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      ${ft ? `<a class="cta block" style="margin-top:auto" href="pricing.html?v=t09">اشترك الآن ${ARROW}</a>` : `<a class="pill" style="margin-top:auto" href="pricing.html?v=${p.track}">اختر الباقة</a>`}</div>`;
+  }).join('') || '<p class="muted">ستظهر الباقات قريبًا.</p>';
 })();

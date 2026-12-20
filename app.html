@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://wpsztmnmbakhqrnpjaga.supabase.co https://i.ytimg.com; connect-src 'self' https://wpsztmnmbakhqrnpjaga.supabase.co wss://wpsztmnmbakhqrnpjaga.supabase.co https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://iframe.mediadelivery.net https://drive.google.com; media-src 'self' https: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#F4F0E8">
+<meta name="theme-color" content="#FFFFFF">
 <title>دفتري — المالية ببساطة</title>
 <meta name="description" content="دفتر الطالب.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -27,30 +27,51 @@
 <meta property="og:image:alt" content="المالية ببساطة — الأستاذ سهم العجارمة">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://finmgmtfu-wq.github.io/almaliya-platform/assets/img/og.jpg">
-<script type="module" src="assets/js/pwa.js?v=202612201534"></script>
+<script type="module" src="assets/js/pwa.js?v=202612202029"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=202612201534">
+<link rel="stylesheet" href="assets/css/app.css?v=202612202029">
 <meta name="robots" content="noindex">
 </head>
 <body>
 
 <style>
-.hello{padding:26px 0 10px}
-.hello h1{font-family:var(--display);font-size:clamp(34px,6vw,50px);margin:4px 0}
-.livecard{display:flex;gap:16px;align-items:center;padding:16px;border-radius:22px;margin:16px 0}
-.livecard img{width:76px;height:76px;object-fit:cover;border-radius:14px}
-.cont{padding:18px;margin:16px 0}
-.grades{display:flex;gap:8px;flex-wrap:wrap}
-.grades button{min-width:60px;min-height:46px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper2);font-family:var(--mono);font-size:17px;cursor:pointer}
-.grades button.on{background:var(--ink);color:var(--paper)}
-.app{max-width:760px}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:30px;align-items:start}
+.cont{display:block;background:var(--green);color:#fff;border-radius:28px;padding:28px;position:relative;overflow:hidden;transition:transform .3s}
+.cont:hover{transform:translateY(-3px);color:#fff}
+.cont::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:60px solid var(--green2);left:-150px;bottom:-190px}
+.cont>*{position:relative}
+.cont b.t{display:block;font-size:26px;margin:8px 0 16px;line-height:1.35}
+.cont .bar{background:#1E6A3A}.cont .bar i{background:var(--lime)}
+.cont .meta{display:flex;justify-content:space-between;font-size:14px;color:#D5E6D8;margin-top:10px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.mini .card{padding:18px}.mini b{display:block;font-size:30px;color:var(--green);line-height:1.2}.mini span{font-size:14px;color:var(--mut)}
+.livecard{display:flex;gap:14px;align-items:center;padding:14px;border-radius:22px;background:#fff;border:1px solid var(--line);margin-top:16px}
+.livecard img{width:70px;height:70px;object-fit:cover;object-position:top;border-radius:16px}
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:96px}
+.grades{margin-top:14px}
+@media(max-width:960px){.dash{grid-template-columns:1fr}.side{position:static}}
 </style>
-<header class="top"><div class="wrap app"><a class="brand" href="index.html"><b>المالية ببساطة</b><span>RS—25</span></a><span class="grow"></span><span id="adminLink"></span></div></header>
-<main class="wrap app" id="main">
-  <p class="muted" style="padding:40px 0">بنفتح دفترك…</p>
-</main>
-<script type="module" src="assets/js/app.js?v=202612201534"></script>
+<header class="site-h"><div class="wrap">
+  <a class="logo" href="index.html"><i><svg width="30" height="30" viewBox="86 96 340 340" aria-hidden="true"><g transform="translate(6 -40)"><path d="M112 180 H304 A80 80 0 0 1 384 260 A80 80 0 0 1 304 340 H146" fill="none" stroke="#FFFBF4" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 260 H292" stroke="#C3EE2B" stroke-width="22" stroke-linecap="round"/><path d="M250 402 L280 432 L250 462 L220 432 Z" fill="#C3EE2B" stroke="#C3EE2B" stroke-width="8.4" stroke-linejoin="round"/></g></svg></i>المالية ببساطة</a>
+  <nav class="site-nav" id="siteNav" aria-label="القائمة الرئيسية"><a href="courses.html">الدروس</a><a href="pricing.html">الباقات</a><a href="live.html">البث المباشر</a><a href="index.html#teacher">عن المعلّم</a><a class="mob" href="login.html" id="mobIn">تسجيل الدخول</a></nav>
+  <span class="sp"></span>
+  <span class="auth" id="authBtns"><a class="in" href="login.html">تسجيل الدخول</a><a class="cta sm" href="login.html?mode=signup">ابدأ مجانًا <span class="ar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></span>
+  <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<script type="module" src="assets/js/shell.js?v=202612202029"></script>
+<section class="phead"><div class="wrap" id="hello"><p class="muted">جارٍ فتح دفترك…</p></div></section>
+<main class="wrap page" id="main"></main>
+<footer class="site-f"><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="index.html"><i><svg width="30" height="30" viewBox="86 96 340 340" aria-hidden="true"><g transform="translate(6 -40)"><path d="M112 180 H304 A80 80 0 0 1 384 260 A80 80 0 0 1 304 340 H146" fill="none" stroke="#FFFBF4" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 260 H292" stroke="#C3EE2B" stroke-width="22" stroke-linecap="round"/><path d="M250 402 L280 432 L250 462 L220 432 Z" fill="#C3EE2B" stroke="#C3EE2B" stroke-width="8.4" stroke-linejoin="round"/></g></svg></i>المالية ببساطة</a><p>منصة تعليمية تشرح المحاسبة والثقافة المالية خطوةً خطوة، لأنّ الفهم يُبنى بالممارسة، وكلّ محاولة تقرّبك من الإتقان.</p></div>
+    <div><b>المسارات</b><a href="courses.html?t=tawjihi">التوجيهي</a><a href="courses.html?t=school">الثقافة المالية 7–11</a><a href="courses.html?t=uni">مساقات الجامعة</a></div>
+    <div><b>المنصة</b><a href="pricing.html">الباقات</a><a href="live.html">البث المباشر</a><a href="app.html">دفتري</a></div>
+    <div><b>تواصل</b><a href="#" data-wa rel="noopener">واتساب</a><a href="terms.html">الشروط والخصوصية</a></div>
+  </div>
+  <div class="bot"><span>© المالية ببساطة · الأستاذ سهم هلالات العجارمة</span><span>المحتوى مبنيّ على كتب المنهاج الأردني</span></div>
+</div></footer>
+<script type="module" src="assets/js/app.js?v=202612202029"></script>
 </body>
 </html>

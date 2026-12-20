@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://wpsztmnmbakhqrnpjaga.supabase.co https://i.ytimg.com; connect-src 'self' https://wpsztmnmbakhqrnpjaga.supabase.co wss://wpsztmnmbakhqrnpjaga.supabase.co https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://iframe.mediadelivery.net https://drive.google.com; media-src 'self' https: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#F4F0E8">
+<meta name="theme-color" content="#FFFFFF">
 <title>ادخل حسابك — المالية ببساطة</title>
 <meta name="description" content="ادخل حسابك أو افتح حساب جديد على منصة المالية ببساطة.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -27,121 +27,202 @@
 <meta property="og:image:alt" content="المالية ببساطة — الأستاذ سهم العجارمة">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://finmgmtfu-wq.github.io/almaliya-platform/assets/img/og.jpg">
-<script type="module" src="assets/js/pwa.js?v=202612201534"></script>
+<script type="module" src="assets/js/pwa.js?v=202612202029"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=202612201534">
+<link rel="stylesheet" href="assets/css/app.css?v=202612202029">
 <meta name="robots" content="noindex">
 </head>
-<body class="lg">
+<body class="au">
 
 <style>
-body.lg{background-image:none;overflow-x:hidden}
-@keyframes drift{from{background-position:0 0}to{background-position:0 -40px}}
-@keyframes odo{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@keyframes write{from{stroke-dashoffset:900;fill-opacity:0}70%{stroke-dashoffset:0;fill-opacity:0}to{stroke-dashoffset:0;fill-opacity:1}}
-@keyframes drop{from{opacity:0;transform:translateY(-16px) scale(1.6)}to{opacity:1;transform:none}}
-@keyframes slam2{0%{opacity:0;transform:rotate(-34deg) scale(3)}60%{opacity:1;transform:rotate(-10deg) scale(.9)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
-@keyframes ring{from{opacity:.6;transform:scale(.6)}to{opacity:0;transform:scale(2.4)}}
-@keyframes thud{0%,100%{transform:none}30%{transform:translateY(3px) scale(.995)}}
-@keyframes shakeA{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-.6deg)}40%{transform:translateX(8px) rotate(.5deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
-@keyframes shakeB{0%,100%{transform:none}20%{transform:translateX(9px) rotate(.6deg)}40%{transform:translateX(-8px)}60%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
-@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(1.5)}to{opacity:1;transform:none}}
+@keyframes slam{0%{opacity:0;transform:rotate(-30deg) scale(2.6)}60%{opacity:1;transform:rotate(-8deg) scale(.92)}to{opacity:1;transform:rotate(-10deg) scale(1)}}
+@keyframes ring{from{opacity:.7;transform:scale(.6)}to{opacity:0;transform:scale(2.3)}}
+@keyframes thud{0%,100%{transform:none}30%{transform:translateY(4px) scale(.99)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 @keyframes caret{50%{opacity:0}}
-.lbg{position:fixed;inset:0;z-index:-2;background-image:repeating-linear-gradient(to bottom,transparent 0 39px,#E2DACB 39px 40px);animation:drift 6s linear infinite}
-.margin{position:fixed;top:0;bottom:0;right:14px;width:4px;border-right:1px solid var(--red);border-left:1px solid var(--red);opacity:.55;z-index:-1}
-.odo-col{position:fixed;top:0;bottom:0;width:40px;overflow:hidden;z-index:-1;font-family:var(--mono);font-size:30px;line-height:40px;text-align:center;direction:ltr;pointer-events:none}
-.odo-col div{animation:odo 26s linear infinite}.odo-col.b div{animation-duration:40s;animation-direction:reverse}
-.auth{max-width:440px;margin:0 auto;padding:22px 26px 50px;position:relative}
-.auth .hdr{display:flex;align-items:baseline;justify-content:space-between;text-decoration:none}
-.auth .hdr b{font-family:var(--display);font-size:22px}
-.htitle{display:block;margin:26px 0 4px;overflow:visible}
-.htitle text{font-family:var(--display);font-weight:700;stroke:var(--ink);stroke-width:1.2;fill:var(--ink);stroke-dasharray:900;animation:write 2.2s cubic-bezier(.5,0,.2,1) .2s both}
-.mode{display:flex;gap:4px;padding:4px;border:1px solid var(--ink);border-radius:999px;background:var(--paper2);margin:14px 0 20px}
-.mode button{flex:1;border:0;background:none;min-height:42px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--muted);transition:background .25s,color .25s}
-.mode button.on{background:var(--ink);color:var(--paper)}
-.tcard{position:relative;background:var(--paper2);border:1px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:14px 16px 16px;margin-bottom:22px;animation:rise .8s cubic-bezier(.2,.8,.2,1) .5s both}
-.tcard.thud{animation:thud .35s ease-out .35s}
-.tcard .hd{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);padding-bottom:8px;border-bottom:2px solid var(--ink)}
-.tcard .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:74px}
-.tcard .cols>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px 0}
-.tcard .cols>div:first-child{padding-left:10px;border-left:2px solid var(--ink)}
-.tcard .cols>div:last-child{padding-right:10px}
-.tcard .lab{font-size:12px;color:var(--muted)}
-.tcard .ev{font-family:var(--mono);font-size:13px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tcard .pv{font-family:var(--mono);font-size:15px;letter-spacing:2px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;min-height:22px}
-.tcard .pv span{display:inline-block;animation:drop .35s cubic-bezier(.3,1.6,.5,1) both}
-.caret{color:var(--red);animation:caret 1s steps(1) infinite}
-.tcard .sum{display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:15px}
-.tcard .sum b{transition:color .3s}
-.tcard .rule{height:2px;margin-top:6px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.6,0,.2,1)}
-.tcard .rule+.rule{margin-top:3px;transition-delay:.15s}
-.tcard.ok .rule{transform:none}
-.seal{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;pointer-events:none}
-.seal .rg{position:absolute;inset:0;border-radius:50%;border:6px solid var(--red);opacity:0;animation:ring .9s ease-out both}
-.seal .st{position:absolute;inset:0;border-radius:50%;border:3px solid var(--red);color:var(--red);background:var(--paper2);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--display);font-weight:700;font-size:17px;line-height:1.2;animation:slam2 .55s cubic-bezier(.2,1.4,.4,1) both}
-.bad-stamp{position:absolute;left:10px;top:34px;padding:4px 10px;border:2.5px solid var(--red);color:var(--red);background:var(--paper2);font-family:var(--display);font-weight:700;font-size:15px;animation:slam2 .55s cubic-bezier(.2,1.4,.4,1) both;pointer-events:none}
-.shakeA{animation:shakeA .5s ease-in-out}.shakeB{animation:shakeB .5s ease-in-out}
-.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.types button{min-height:50px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper2);font-weight:600;cursor:pointer;font-size:14px;transition:background .2s,color .2s,transform .2s}
-.types button:hover{transform:translateY(-2px)}
-.types button.on{background:var(--ink);color:var(--paper);box-shadow:0 3px 0 var(--red)}
-#captcha{margin:4px 0 12px;min-height:0}
-.welcome{position:fixed;inset:0;z-index:70;background:var(--ink);color:var(--paper);padding:40px 28px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
-.welcome .in{max-width:440px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.welcome b.big{font-family:var(--display);font-size:46px;line-height:1.15}
-.welcome .go{min-height:54px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;border:0;cursor:pointer}
-.welcome .back{border:0;background:none;color:#B8AE9C;cursor:pointer;min-height:44px}
-@media (prefers-reduced-motion:reduce){.lbg,.odo-col div,.htitle text,.tcard,.seal *,.bad-stamp,.welcome{animation:none!important}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+
+.ah{background:#fff;border-bottom:1px solid #EEF0EA;position:relative;z-index:5}
+.ah .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.ah .home{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:600;font-size:15px}
+.ah .home svg{transition:transform .25s}.ah .home:hover svg{transform:translateX(-4px)}
+
+.aw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;min-height:calc(100vh - 74px)}
+.fs{padding:56px 24px 64px;display:flex;justify-content:center}
+.fs .in{width:100%;max-width:470px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+
+.tabs{display:flex;gap:4px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:999px;margin-bottom:30px;width:auto}
+.tabs button{flex:1;min-height:46px;border:0;border-radius:999px;background:none;font-weight:700;font-size:15.5px;color:var(--mut);cursor:pointer;transition:background .25s,color .25s}
+.tabs button.on{background:var(--green);color:#fff}
+.fs h1{font-size:42px;font-weight:700;color:var(--green)}
+.fs .lede{font-size:16.5px;color:var(--mut);margin:10px 0 26px}
+
+.steps{display:flex;gap:10px;margin:-8px 0 22px}
+.steps span{flex:1;display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:#9AA79C}
+.steps span::before{content:"";height:5px;border-radius:9px;background:var(--line);transition:background .4s}
+.steps span.on{color:var(--green)}.steps span.on::before{background:var(--green)}
+
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.tk{position:relative;border:2px solid transparent;border-radius:22px;background:var(--peach);padding:0 0 12px;cursor:pointer;text-align:center;overflow:hidden;transition:transform .25s,border-color .25s}
+.tk:hover{transform:translateY(-3px)}
+.tk .im{aspect-ratio:1/.86;overflow:hidden;border-radius:20px}
+.tk img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.tk:hover img{transform:scale(1.06)}
+.tk b{display:block;font-size:16px;margin-top:10px}
+.tk small{display:block;font-size:12.5px;color:var(--mut);line-height:1.4;padding:0 6px}
+.tk .ck{position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tk.on{border-color:var(--green);background:#fff}
+.tk.on .ck{transform:scale(1)}
+.sub{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:20px;animation:rise .4s both}
+.sub p{margin:0 0 10px;font-weight:600;font-size:14.5px}
+
+.picked{display:flex;align-items:center;gap:12px;background:var(--lime2);border-radius:18px;padding:10px 12px;margin-bottom:20px}
+.picked img{width:46px;height:46px;border-radius:12px;object-fit:cover;object-position:top}
+.picked div{flex:1;line-height:1.4}.picked small{display:block;color:var(--mut);font-size:12.5px}.picked b{font-size:15px}
+
+.or{display:flex;align-items:center;gap:14px;color:#9AA79C;font-size:13.5px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.pw{position:relative}.pw .input{padding-left:56px}
+.pw button{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:12px;background:none;color:var(--mut);cursor:pointer}
+.pw button:hover{background:#F3F1EA}
+.row{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 18px;font-size:14.5px}
+#captcha{margin:2px 0 10px}
+.trust{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;color:var(--mut)}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust i{width:18px;height:18px;border-radius:50%;background:var(--lime2);display:grid;place-items:center;color:var(--green)}
+
+/* اللوحة الخضرا */
+.side{position:sticky;top:16px;align-self:start;height:calc(100vh - 106px);min-height:640px;margin:16px;border-radius:34px;background:var(--green);color:#fff;overflow:hidden;padding:52px 48px;display:flex;flex-direction:column}
+.side::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;border:90px solid #155F33;left:-220px;bottom:-240px}
+.side>*{position:relative}
+.side .kick{font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--lime)}
+.side h2{font-size:40px;font-weight:700;margin:10px 0 12px;max-width:440px}
+.side p{margin:0;max-width:400px;color:#D5E6D8;font-size:16.5px}
+.me{position:absolute;left:18px;bottom:0;width:min(50%,330px);pointer-events:none}
+.facts{position:absolute;right:48px;bottom:44px;display:flex;flex-direction:column;gap:10px}
+.facts span{background:#fff;color:var(--ink);border-radius:16px;padding:10px 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;animation:float 5s ease-in-out infinite}
+.facts span:nth-child(2){animation-delay:-1.6s}.facts span:nth-child(3){animation-delay:-3.2s}
+.facts b{font-size:20px;color:var(--green)}
+
+/* حساب T الحيّ */
+.tc{position:relative;margin-top:30px;max-width:440px;background:var(--cream);color:var(--ink);border-radius:24px;padding:18px 20px 16px;animation:rise .7s cubic-bezier(.2,.8,.2,1) .25s both}
+.tc.thud{animation:thud .35s ease-out .3s}
+.tc .hd{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);padding-bottom:10px;border-bottom:2.5px solid var(--ink)}
+.tc .hd .q{font-family:var(--mono)}
+.tc .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:76px}
+.tc .cols>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 0}
+.tc .cols>div:first-child{padding-left:12px;border-left:2.5px solid var(--ink)}
+.tc .cols>div:last-child{padding-right:12px}
+.tc .lab{font-size:12.5px;color:var(--mut);font-weight:600}
+.tc .ev{font-family:var(--mono);font-size:13.5px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc .pv{font-family:var(--mono);font-size:15px;letter-spacing:2px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;min-height:22px}
+.tc .pv span{display:inline-block;animation:drop .35s cubic-bezier(.3,1.6,.5,1) both}
+.caret{color:var(--orange);animation:caret 1s steps(1) infinite}
+.tc .sum{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--line);font-family:var(--mono);font-size:16px}
+.tc .sum b{transition:color .3s;color:#9AA79C}.tc .sum b.ok{color:var(--green)}
+.tc .sum span{font-family:var(--f);font-size:12.5px;color:var(--mut)}
+.tc .rule{height:3px;margin-top:6px;background:var(--green);border-radius:3px;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.6,0,.2,1)}
+.tc .rule+.rule{margin-top:3px;transition-delay:.15s}
+.tc.ok .rule{transform:none}
+.bad-stamp{position:absolute;left:16px;top:40px;padding:4px 12px;border:3px solid var(--red);border-radius:8px;color:var(--red);background:var(--cream);font-weight:700;font-size:16px;animation:slam .5s cubic-bezier(.2,1.4,.4,1) both;pointer-events:none}
+.seal{position:absolute;left:50%;top:50%;width:108px;height:108px;margin:-54px 0 0 -54px;pointer-events:none}
+.seal .rg{position:absolute;inset:0;border-radius:50%;border:7px solid var(--lime);opacity:0;animation:ring .9s ease-out both}
+.seal .st{position:absolute;inset:0;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:17px;line-height:1.25;animation:slam .5s cubic-bezier(.2,1.4,.4,1) both}
+.shake{animation:shake .5s ease-in-out}
+
+.welcome{position:fixed;inset:0;z-index:70;background:var(--green);color:#fff;padding:40px 28px;display:flex;align-items:center;animation:up .7s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.welcome::before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;border:110px solid #155F33;left:-260px;top:-260px}
+.welcome .in{position:relative;max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.welcome .k{font-size:14px;font-weight:700;color:var(--lime)}
+.welcome b.big{font-size:52px;line-height:1.15;color:var(--lime)}
+.welcome .l{font-size:17px;line-height:1.85;color:#D5E6D8}
+.welcome .back{border:0;background:none;color:#BFD3C3;cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+
+@media (max-width:900px){
+  .aw{grid-template-columns:1fr;min-height:0}
+  .side{order:-1;position:relative;top:0;height:auto;min-height:0;margin:12px 12px 0;padding:26px 22px 22px;border-radius:28px}
+  .side::before{width:360px;height:360px;border-width:60px;left:-160px;bottom:auto;top:-180px}
+  .side{padding:18px 18px 16px;border-radius:24px}
+  .side h2{font-size:21px;margin:2px 0 0}.side p,.side .kick{display:none}
+  .me,.facts{display:none}
+  .tc{margin-top:12px;padding:10px 14px 10px;border-radius:18px}.tc .hd{font-size:11.5px;padding-bottom:6px}.tc .cols{min-height:52px}.tc .cols>div{padding:8px 0;gap:3px}.tc .sum{font-size:14px;padding-top:4px}
+  .fs{padding:28px 18px 48px}
+  .fs h1{font-size:32px}.fs .lede{margin-bottom:20px}
+  .tracks{gap:8px}.tk b{font-size:14.5px}.tk small{font-size:11.5px}
+  .welcome b.big{font-size:40px}
+}
 </style>
-<div class="lbg" aria-hidden="true"></div><div class="margin" aria-hidden="true"></div>
-<div class="odo-col" style="left:8px;opacity:.05" aria-hidden="true"><div id="odo1"></div></div>
-<div class="odo-col b" style="left:46px;opacity:.035" aria-hidden="true"><div id="odo2"></div></div>
 
-<main class="auth" id="auth">
-  <a class="hdr" href="index.html"><b>المالية ببساطة</b><span class="kicker">ح/ 0001 · RS—25</span></a>
-  <svg class="htitle" id="htitle" viewBox="0 0 390 78" width="100%" height="78" role="img" aria-label="ادخل حسابك."><text x="388" y="60" direction="rtl" text-anchor="start" font-size="54">ادخل حسابك.</text></svg>
-  <div class="mode" role="tablist"><button id="mLogin" class="on" role="tab" type="button">عندي حساب</button><button id="mSignup" role="tab" type="button">حساب جديد</button></div>
+<header class="ah"><div class="wrap">
+  <a class="logo" href="index.html"><i><svg width="30" height="30" viewBox="86 96 340 340" aria-hidden="true"><g transform="translate(6 -40)"><path d="M112 180 H304 A80 80 0 0 1 384 260 A80 80 0 0 1 304 340 H146" fill="none" stroke="#FFFBF4" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M192 260 H292" stroke="#C3EE2B" stroke-width="22" stroke-linecap="round"/><path d="M250 402 L280 432 L250 462 L220 432 Z" fill="#C3EE2B" stroke="#C3EE2B" stroke-width="8.4" stroke-linejoin="round"/></g></svg></i>المالية ببساطة</a>
+  <a class="home" href="index.html">الرئيسية <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+</div></header>
 
-  <div class="tcard" id="tcard" aria-hidden="true">
-    <div class="hd"><span>ح/ دخولك للمنصة</span><span>قيد رقم <span id="qn"></span></span></div>
-    <div class="cols">
-      <div><span class="lab">مدين · البريد</span><span class="ev" id="drv"><span class="caret">|</span></span></div>
-      <div><span class="lab">دائن · كلمة السر</span><span class="pv" id="crv"></span></div>
-    </div>
-    <div class="sum"><b id="drn" style="color:var(--muted)">0</b><span style="font-family:var(--body);font-size:12px;color:var(--muted)">المجموع</span><b id="crn" style="color:var(--muted)">0</b></div>
-    <div class="rule"></div><div class="rule"></div>
-  </div>
+<main class="aw">
+  <section class="fs"><div class="in" id="auth">
+    <div class="tabs" role="tablist"><button id="mLogin" class="on" role="tab" type="button">لديّ حساب</button><button id="mSignup" role="tab" type="button">حساب جديد</button></div>
+    <h1 id="ttl">أهلًا بعودتك</h1>
+    <p class="lede" id="lede">سجّل الدخول وتابع من حيث توقّفت.</p>
 
-  <form id="form" novalidate>
-    <div id="signupOnly" class="hidden">
-      <div class="field"><label for="name">اسمك</label><input class="input" id="name" autocomplete="name" maxlength="60" placeholder="الاسم الثلاثي"></div>
-      <div class="field"><label>حسابك</label>
-        <div class="types" id="types">
-          <button type="button" data-t="tawjihi" data-c="2009">ح/ توجيهي 2009</button>
-          <button type="button" data-t="tawjihi" data-c="2008">ح/ تكميلي 2008</button>
-          <button type="button" data-t="school">ح/ ثقافة مالية 7–11</button>
-          <button type="button" data-t="uni">ح/ جامعة</button>
-        </div>
+    <div class="steps hidden" id="steps"><span id="st1" class="on">١ · مسارك</span><span id="st2">٢ · بياناتك</span></div>
+
+    <!-- خطوة 1: المسار -->
+    <div id="s1" class="hidden">
+      <div class="tracks" id="tracks">
+        <button type="button" class="tk" data-t="tawjihi"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div class="im"><img src="assets/img/paths/tawjihi.webp" alt=""></div><b>التوجيهي</b><small>جيل 2009 · تكميلي</small></button>
+        <button type="button" class="tk" data-t="school"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div class="im"><img src="assets/img/paths/school.webp" alt=""></div><b>الثقافة المالية</b><small>السابع – الحادي عشر</small></button>
+        <button type="button" class="tk" data-t="uni"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div class="im"><img src="assets/img/paths/uni.webp" alt=""></div><b>الجامعة</b><small>مبادئ المحاسبة 1</small></button>
       </div>
-      <div class="field hidden" id="gradeF"><label for="grade">الصف</label>
-        <select class="input" id="grade"><option value="7">السابع</option><option value="8">الثامن</option><option value="9" selected>التاسع</option><option value="10">العاشر</option><option value="11">الحادي عشر</option></select></div>
-      <div class="field hidden" id="regionF"><label for="region">وين بتدرس؟</label>
-        <select class="input" id="region"><option value="jo">الأردن</option><option value="gulf">الخليج</option><option value="na">شمال أفريقيا</option></select></div>
-      <div class="field"><label for="phone">رقم الموبايل (اختياري)</label><input class="input" id="phone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07xxxxxxxx"></div>
+      <div class="sub hidden" id="subT"><p>اختر جيلك</p><div class="chips" id="cohort"><button type="button" data-v="2009" class="on">جيل 2009</button><button type="button" data-v="2008">تكميلي 2008</button></div></div>
+      <div class="sub hidden" id="subS"><p>في أيّ صف أنت؟</p><div class="chips" id="grade"><button type="button" data-v="7">السابع</button><button type="button" data-v="8">الثامن</button><button type="button" data-v="9" class="on">التاسع</button><button type="button" data-v="10">العاشر</button><button type="button" data-v="11">الحادي عشر</button></div></div>
+      <div class="sub hidden" id="subU"><p>أين تدرس؟</p><div class="chips" id="region"><button type="button" data-v="jo" class="on">الأردن</button><button type="button" data-v="gulf">الخليج</button><button type="button" data-v="na">شمال أفريقيا</button></div></div>
+      <p class="err" id="err1" role="alert"></p>
+      <button class="cta block" id="next1" type="button">التالي <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
     </div>
-    <div class="field"><label for="email">البريد الإلكتروني</label><input class="input" id="email" type="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com" required></div>
-    <div class="field" id="passF"><label for="pass">كلمة السر</label><input class="input" id="pass" type="password" autocomplete="current-password" dir="ltr" placeholder="8 أحرف على الأقل" minlength="8" required></div>
-    <div id="captcha"></div>
-    <p class="err" id="err" role="alert"></p>
-    <button class="btn solid block" id="go" type="submit" style="min-height:54px;font-size:17px">رحّل وادخل</button>
-  </form>
-  <button class="btn block" id="google" type="button" style="margin-top:12px">المتابعة بحساب Google</button>
-  <p style="text-align:center;margin-top:16px"><button class="link muted" id="forgot" type="button">نسيت كلمة السر؟</button></p>
-  <p class="muted" style="text-align:center;font-size:14px">المدين = الدائن، وبعدها بندخلك.</p>
+
+    <!-- خطوة 2 / الدخول -->
+    <div id="s2">
+      <div class="picked hidden" id="picked"><img id="pkImg" src="assets/img/paths/tawjihi.webp" alt=""><div><small>مسارك</small><b id="pkName"></b></div><button class="link" type="button" id="pkBack">تغيير</button></div>
+      <button class="ghost block" id="google" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>المتابعة بحساب Google</button>
+      <div class="or" id="orLine">أو بالبريد الإلكتروني</div>
+      <form id="form" novalidate>
+        <div class="field hidden" id="nameF"><label for="name">اسمك</label><input class="input" id="name" autocomplete="name" maxlength="60" placeholder="الاسم الثلاثي"></div>
+        <div class="field"><label for="email">البريد الإلكتروني</label><input class="input" id="email" type="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com" required></div>
+        <div class="field" id="passF"><label for="pass">كلمة المرور</label><div class="pw"><input class="input" id="pass" type="password" autocomplete="current-password" dir="ltr" placeholder="8 أحرف على الأقل" minlength="8" required><button type="button" id="eye" aria-label="إظهار كلمة المرور"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <div class="row" id="forgotRow"><span></span><button class="link" id="forgot" type="button">نسيت كلمة المرور؟</button></div>
+        <div class="field hidden" id="phoneF"><label for="phone">رقم الهاتف <span class="muted" style="font-weight:400">(اختياري، للتواصل معك عند الاشتراك)</span></label><input class="input" id="phone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07xxxxxxxx"></div>
+        <div id="captcha"></div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="cta block" id="go" type="submit"><span id="goT">تسجيل الدخول</span> <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+      </form>
+      <p class="hidden" id="backLogin" style="text-align:center;margin:16px 0 0"><button class="link" type="button" id="back">العودة إلى تسجيل الدخول</button></p>
+    </div>
+    <div class="trust"><span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></i>الدرس الأول من كل وحدة مجاني</span><span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></i>بلا بطاقة مصرفية</span></div>
+  </div></section>
+
+  <aside class="side" aria-hidden="true">
+    <span class="kick">قيد رقم <span id="qn"></span></span>
+    <h2 id="sideT">لكلّ قيدٍ طرفان.</h2>
+    <p id="sideP">البريد الإلكتروني في الجانب المدين، وكلمة المرور في الجانب الدائن. حين يتوازن الطرفان، تدخل.</p>
+    <div class="tc" id="tcard">
+      <div class="hd"><span>ح/ الدخول إلى المنصة</span><span class="q">RS—25</span></div>
+      <div class="cols">
+        <div><span class="lab">مدين · البريد</span><span class="ev" id="drv"><span class="caret">|</span></span></div>
+        <div><span class="lab">دائن · كلمة المرور</span><span class="pv" id="crv"></span></div>
+      </div>
+      <div class="sum"><b id="drn">0</b><span>المجموع</span><b id="crn">0</b></div>
+      <div class="rule"></div><div class="rule"></div>
+    </div>
+    <div class="facts"><span><b>+70</b>درسًا مصوّرًا</span><span><b>3150</b>سؤالًا مع الشرح</span><span><b>3</b>مسارات</span></div>
+    <img class="me" src="assets/img/sahm-cut.webp" alt="">
+  </aside>
 </main>
 
-<script type="module" src="assets/js/login.js?v=202612201534"></script>
+<script type="module" src="assets/js/login.js?v=202612202029"></script>
 </body>
 </html>

@@ -42,13 +42,13 @@ export function fmtDate(d, withTime = true) {
 
 export function errText(e) {
   const m = (e && (e.message || e.error_description)) || String(e || '');
-  if (/Invalid login/i.test(m)) return 'البريد أو كلمة السر غلط';
-  if (/Email not confirmed/i.test(m)) return 'أكّد بريدك أول — شوف رسالة التفعيل';
-  if (/already registered|already been registered/i.test(m)) return 'هذا البريد عنده حساب — ادخل بدل ما تسجّل';
-  if (/Password should be/i.test(m)) return 'كلمة السر لازم تكون 8 أحرف على الأقل';
-  if (/rate limit/i.test(m)) return 'محاولات كثير — استنى شوي وجرّب';
-  if (/Failed to fetch|NetworkError/i.test(m)) return 'في مشكلة بالاتصال — تأكد من النت';
-  return m || 'صار خطأ، جرّب مرة ثانية';
+  if (/Invalid login/i.test(m)) return 'البريد الإلكتروني أو كلمة المرور غير صحيحين.';
+  if (/Email not confirmed/i.test(m)) return 'أكّد بريدك الإلكتروني أولًا من خلال رسالة التفعيل.';
+  if (/already registered|already been registered/i.test(m)) return 'هذا البريد مسجّل لدينا، فسجّل الدخول بدلًا من إنشاء حساب جديد.';
+  if (/Password should be/i.test(m)) return 'يجب ألّا تقلّ كلمة المرور عن 8 أحرف.';
+  if (/rate limit/i.test(m)) return 'محاولات كثيرة متتالية، انتظر قليلًا ثم حاول مرة أخرى.';
+  if (/Failed to fetch|NetworkError/i.test(m)) return 'تعذّر الاتصال، تحقّق من الإنترنت ثم حاول مرة أخرى.';
+  return m || 'حدث خطأ، حاول مرة أخرى.';
 }
 
 // ظهور العناصر عند النزول
@@ -66,7 +66,7 @@ const ICON = {
 const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 
 export function tabbar(active) {
-  const items = [['app.html', 'home', 'دفتري'], ['live.html', 'live', 'البث'], ['pricing.html', 'card', 'الاشتراك'], ['account.html', 'user', 'حسابي']];
+  const items = [['app.html', 'home', 'دفتري'], ['live.html', 'live', 'البثّ'], ['pricing.html', 'card', 'الباقات'], ['account.html', 'user', 'حسابي']];
   const nav = h('nav', { class: 'tabbar', 'aria-label': 'التنقل' });
   for (const [href, ic, label] of items) nav.append(h('a', { href, class: href === active ? 'on' : null, html: svg(ic) + `<span>${label}</span>` }));
   document.body.append(nav); document.body.classList.add('has-tabbar');
@@ -77,4 +77,21 @@ export function topbar({ right = '' } = {}) {
     `<a class="brand" href="index.html"><b>المالية ببساطة</b><span>RS—25</span></a><span class="grow"></span>${right}` }));
   document.body.prepend(t);
   return t;
+}
+
+// العدد مع المعدود: درس واحد، درسان، 3 دروس، 11 درسًا
+export const nLessons = (n) => n === 0 ? 'لا دروس بعد' : n === 1 ? 'درس واحد' : n === 2 ? 'درسان' : n <= 10 ? `${n} دروس` : `${n} درسًا`;
+
+// وزن الدرس في امتحان الوزارة: نص قصير للشريحة ونص كامل لصفحة الدرس
+export function ministryText(m, year = '2026') {
+  const q = m?.[year]; if (!Array.isArray(q)) return null;
+  const n = q.length, pct = Math.round(n / 25 * 100);
+  const list = q.length > 1 ? q.slice(0, -1).join(' و') + ' و' + q[q.length - 1] : String(q[0] ?? '');
+  const count = n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : `${n} أسئلة`;
+  const items = n === 1 ? `الفقرة ${list}` : n === 2 ? `الفقرتان ${list}` : `الفقرات ${list}`;
+  return {
+    n, chip: n ? `وزاري ${year}: ${n === 1 ? 'سؤال' : n === 2 ? 'سؤالان' : n + ' أسئلة'}` : `وزاري ${year}: —`,
+    full: n ? `${n > 2 ? 'جاءت' : 'جاء'} من هذا الدرس ${count} في امتحان الوزارة لعام ${year} (${items})، أي ${pct}٪ من أسئلة الفصل الأول.`
+            : `لم يأتِ من هذا الدرس سؤال في امتحان الوزارة لعام ${year}، لكنّ فهمه أساس للدروس التي تليه.`
+  };
 }
