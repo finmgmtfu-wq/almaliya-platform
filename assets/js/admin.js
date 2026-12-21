@@ -2,7 +2,7 @@ import { sb, requireAuth, signOut } from './sb.js';
 import { $, $$, esc, h, toast, errText, fmtDate, GRADE, TRACK, num } from './ui.js';
 
 
-const TABS = [['home', 'الملخص'], ['pay', 'طلبات الدفع'], ['students', 'الطلاب'], ['lessons', 'الدروس'], ['questions', 'الأسئلة'], ['live', 'البث'], ['plans', 'الباقات']];
+const TABS = [['home', 'الملخص'], ['pay', 'طلبات الدفع'], ['students', 'الطلاب'], ['lessons', 'الدروس'], ['questions', 'الأسئلة'], ['live', 'البث'], ['plans', 'الباقات'], ['books', 'الدوسيات']];
 let PLANS = [], UNITS = [];
 
 async function init() {
@@ -16,7 +16,7 @@ function go(k) {
   location.hash = k;
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
   const v = $('#view'); v.innerHTML = '<p class="muted">جارٍ التحميل…</p>';
-  ({ home, pay, students, lessons, questions, live, plans })[k]?.(v);
+  ({ home, pay, students, lessons, questions, live, plans, books })[k]?.(v);
 }
 const semL = (n) => n === 1 ? 'ف1' : n === 2 ? 'ف2' : 'الفصلان';
 const planTitle = (c) => { const p = PLANS.find(x => x.code === c); return p ? `${p.title} (${p.track === 'tawjihi' ? (p.cohort === '2008' ? 'التكميلي' : 'التوجيهي 2009') : p.track === 'school' ? '7–11' : 'جامعة'}${p.track !== 'uni' && 'semester' in p ? ' · ' + semL(p.semester) : ''})` : c; };
@@ -273,3 +273,51 @@ async function plans(v) {
 
 const me = await requireAuth({ admin: true });
 if (me) init();
+
+// ---------- الدوسيات: الطلبات المطبوعة + الأسعار ----------
+async function books(v) {
+  const ST_AR = { new: 'جديد', confirmed: 'مؤكَّد', shipped: 'خرج للتوصيل', delivered: 'وصل', cancelled: 'ملغى' };
+  const [{ data: O }, { data: B }, { data: S }] = await Promise.all([
+    sb.from('booklet_orders').select('*').order('created_at', { ascending: false }).limit(200),
+    sb.from('booklets').select('*').order('sort'),
+    sb.from('booklet_settings').select('*').eq('id', 1).maybeSingle()]);
+  const title = (c) => (B || []).find(b => b.code === c)?.title || c;
+  const open = (O || []).filter(o => ['new', 'confirmed', 'shipped'].includes(o.status));
+  v.innerHTML = `<h3>الطلبات المطبوعة <span class="muted">(${open.length} مفتوحة)</span></h3>
+  <div style="overflow-x:auto"><table class="ledger"><thead><tr><th>#</th><th>التاريخ</th><th>الطالب</th><th>العنوان</th><th>الدوسيات</th><th>المجموع</th><th>الحالة</th><th></th></tr></thead><tbody>
+  ${(O || []).map(o => `<tr data-id="${o.id}"><td>${o.id}</td><td>${new Date(o.created_at).toLocaleString('ar-JO', { dateStyle: 'short', timeStyle: 'short' })}</td>
+    <td>${esc(o.name)}<br><a dir="ltr" href="https://wa.me/${esc(o.phone.replace(/\D/g, '').replace(/^0/, '962'))}" target="_blank" rel="noopener">${esc(o.phone)}</a>${o.is_sub ? ' <span class="chip">مشترك</span>' : ''}</td>
+    <td>${esc(o.city)} – ${esc(o.address)}${o.notes ? '<br><span class="muted">' + esc(o.notes) + '</span>' : ''}</td>
+    <td>${o.items.map(title).map(esc).join('<br>')}${o.bundle ? '<br><span class="chip">الباقة</span>' : ''}</td>
+    <td><b>${o.total} د.أ</b>${o.delivery_note ? '<br><span class="muted">' + esc(o.delivery_note) + '</span>' : ''}</td>
+    <td><select class="input" style="min-height:38px">${Object.entries(ST_AR).map(([k, l]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+    <td><button class="btn sm solid" data-sv>حفظ</button></td></tr>`).join('') || '<tr><td colspan="8" class="muted">لا طلبات بعد.</td></tr>'}
+  </tbody></table></div>
+  <h3 style="margin-top:28px">الأسعار</h3>
+  <div class="card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+    <label>باقة الثلاث للمشترك<input class="input" type="number" step="0.5" id="bs" value="${S?.bundle_sub ?? 5}"></label>
+    <label>باقة الثلاث لغير المشترك (شاملة التوصيل)<input class="input" type="number" step="0.5" id="bp" value="${S?.bundle_public ?? 10}"></label>
+    <label>التوصيل لغير المشترك<input class="input" type="number" step="0.5" id="dp" value="${S?.delivery_public ?? 2}"></label>
+    <button class="btn solid" id="svS">حفظ</button></div>
+  <div style="overflow-x:auto;margin-top:12px"><table class="ledger"><thead><tr><th>الدوسية</th><th>ملف التخزين</th><th>للمشترك</th><th>لغير المشترك</th><th>مجانية بعد التسجيل</th><th>فعّالة</th><th></th></tr></thead><tbody>
+  ${(B || []).map(b => `<tr data-code="${esc(b.code)}"><td>${esc(b.title)}</td><td dir="ltr" class="muted">booklets/${esc(b.file_path || '')}</td>
+    <td>${b.printable ? `<input class="input" style="width:80px" type="number" step="0.5" data-f="price_sub" value="${b.price_sub ?? ''}">` : '—'}</td>
+    <td>${b.printable ? `<input class="input" style="width:80px" type="number" step="0.5" data-f="price_public" value="${b.price_public ?? ''}">` : '—'}</td>
+    <td><input type="checkbox" data-f="free_signup" ${b.free_signup ? 'checked' : ''}></td><td><input type="checkbox" data-f="active" ${b.active ? 'checked' : ''}></td>
+    <td><button class="btn sm solid" data-svb>حفظ</button></td></tr>`).join('')}</tbody></table></div>
+  <p class="muted">ملفات PDF تُرفع في Supabase ← Storage ← booklets بالأسماء المكتوبة في عمود «ملف التخزين».</p>`;
+  $$('[data-sv]', v).forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr'); const { error } = await sb.from('booklet_orders').update({ status: $('select', tr).value }).eq('id', +tr.dataset.id);
+    toast(error ? 'تعذّر الحفظ' : 'حُفظ');
+  });
+  $('#svS', v).onclick = async () => {
+    const { error } = await sb.from('booklet_settings').update({ bundle_sub: +$('#bs').value, bundle_public: +$('#bp').value, delivery_public: +$('#dp').value }).eq('id', 1);
+    toast(error ? 'تعذّر الحفظ' : 'حُفظت الأسعار');
+  };
+  $$('[data-svb]', v).forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr'), row = {};
+    $$('[data-f]', tr).forEach(i => { row[i.dataset.f] = i.type === 'checkbox' ? i.checked : (i.value === '' ? null : +i.value); });
+    const { error } = await sb.from('booklets').update(row).eq('code', tr.dataset.code);
+    toast(error ? 'تعذّر الحفظ' : 'حُفظ');
+  });
+}
