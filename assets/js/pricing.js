@@ -1,5 +1,5 @@
 import { sb, session, profile, here } from './sb.js';
-import { $, $$, esc, priceOf, num, toast, errText, tabbar, GRADE, REGION, SEM, currentSemester, focusOf } from './ui.js';
+import { $, $$, esc, priceOf, num, toast, errText, tabbar, GRADE, REGION, SEM, currentSemester, focusOf, focusCached } from './ui.js';
 import { CLIQ_ALIAS, CLIQ_NAME, CARD_ENABLED } from './config.js';
 
 const s = await session();
@@ -7,7 +7,7 @@ const p = s ? await profile() : null;
 if (p) tabbar('pricing.html');
 
 const ALL_TRACKS = [['t09', 'التوجيهي 2009', 'tawjihi'], ['t08', 'التكميلي 2008', 'tawjihi'], ['school', 'الثقافة المالية 7–11', 'school'], ['uni', 'الجامعة', 'uni']];
-const FOCUS = focusOf(p);
+const FOCUS = p ? focusOf(p) : focusCached();
 const TRACKS = FOCUS ? ALL_TRACKS.filter(t => t[2] === FOCUS) : ALL_TRACKS;
 const qv = new URLSearchParams(location.search).get('v');
 let view = TRACKS.some(t => t[0] === qv) ? qv : qv === 'tawjihi' ? 't09' : p ? (p.track === 'tawjihi' ? (p.cohort === '2008' ? 't08' : 't09') : p.track) : 't09';
@@ -99,7 +99,7 @@ async function checkout() {
   if (!cliqOk) method = 'card';
   $('#methods').innerHTML = `
     <button class="method ${method === 'card' ? 'on' : ''}" data-m="card" ${CARD_ENABLED ? '' : 'disabled'}><b>بطاقة أو PayPal</b><br><span class="muted" style="font-size:13px">${CARD_ENABLED ? 'دفع آمن، ويُفعَّل الاشتراك فورًا' : 'قريبًا'}</span></button>
-    ${cliqOk ? `<button class="method ${method === 'cliq' ? 'on' : ''}" data-m="cliq"><b>CliQ</b><br><span class="muted" style="font-size:13px">تحويل من تطبيق مصرفك، ونفعّل اشتراكك خلال ساعات</span></button>` : ''}`;
+    ${cliqOk ? `<button class="method ${method === 'cliq' ? 'on' : ''}" data-m="cliq"><b>CliQ</b><br><span class="muted" style="font-size:13px">تحويل من تطبيق مصرفك، ونفعّل اشتراكك خلال 15 دقيقة</span></button>` : ''}`;
   $$('#methods .method').forEach(b => b.onclick = () => { method = b.dataset.m; checkout(); });
   const pay = $('#pay');
   if (method === 'cliq') {
@@ -134,7 +134,7 @@ async function sendCliq() {
     const { error } = await sb.from('payment_requests').insert(row);
     if (error) throw error;
     $('#pay').innerHTML = `<div class="sheet" style="padding:26px;text-align:center"><div class="stamp" style="margin:0 auto 14px">وصل ✓</div>
-      <b style="font-size:24px;color:var(--green)">وصلنا طلبك</b><p class="muted">سنراجع التحويل ونفعّل اشتراكك خلال ساعات. تابع حالة الطلب من <a class="link" href="account.html">حسابي</a>. وإلى ذلك الحين، الدروس المجانية بانتظارك.</p></div>`;
+      <b style="font-size:24px;color:var(--green)">وصلنا طلبك</b><p class="muted">سنراجع التحويل ونفعّل اشتراكك خلال 15 دقيقة. تابع حالة الطلب من <a class="link" href="account.html">حسابي</a>. وإلى ذلك الحين، الدروس المجانية بانتظارك.</p></div>`;
   } catch (e) { err.textContent = errText(e); btn.disabled = false; }
 }
 

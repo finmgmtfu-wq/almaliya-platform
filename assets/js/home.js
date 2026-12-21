@@ -6,13 +6,35 @@ const PLUS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
 const GR = { 7: 'السابع', 8: 'الثامن', 9: 'التاسع', 10: 'العاشر', 11: 'الحادي عشر', 12: 'الثاني عشر' };
 
 // ===== الأسئلة المتكرّرة =====
-const FAQ = [
-  ['كيف أشترك وأدفع؟', 'تختار باقتك، ثم تحوّل المبلغ عبر CliQ وترفع صورة الإيصال، فنفعّل اشتراكك خلال ساعات. وسيتوفّر الدفع بالبطاقة قريبًا.'],
+// ===== تخصيص الرئيسية حسب مسار الطالب (المسجّل أو الزائر الذي اختار) =====
+const FT = focusCached();
+const HERO = {
+  uni: { imgs: ['sahm-photo.webp', 'paths/uni.webp', 'plans-clean/uni_course.webp'], chip: 'الفصل الأول من كل مساق مجاني',
+    stats: [['مجانًا', 'الفصل الأول<br>من كل مساق'], ['', 'مساقات في المحاسبة<br>والمالية'], ['مباشر', 'بثّ لحلّ تمارين<br>المساق']] },
+  school: { imgs: ['sahm-photo.webp', 'hero/fam.webp', 'paths/school.webp'], chip: 'الدرس الأول من كل وحدة مجاني',
+    stats: [['49', 'درسًا مشروحًا<br>للصفوف 7–11'], ['2730', 'سؤالًا مع تفسير<br>كل إجابة'], ['5', 'صفوف من السابع<br>إلى الحادي عشر']] },
+  tawjihi: { imgs: ['sahm-photo.webp', 'hero/t09.webp', 'paths/tawjihi.webp'], chip: 'الدرس الأول من كل وحدة مجاني',
+    stats: [['14', 'درسًا للفصل الأول<br>وفق الطبعة الجديدة'], ['420', 'سؤالًا على<br>نمط الوزارة'], ['50', 'فقرة في<br>الامتحان التجريبي']] }
+};
+if (FT && HERO[FT]) {
+  $$(`[data-x-${FT}]`).forEach(el => { el.textContent = el.getAttribute(`data-x-${FT}`); });
+  const H = HERO[FT];
+  $$('.hero .fr img').forEach((im, i) => { if (H.imgs[i]) im.src = 'assets/img/' + H.imgs[i]; });
+  const fc = $('#fchip'); if (fc) fc.lastChild.textContent = H.chip;
+  $('#hstats').innerHTML = H.stats.map(([b, t], i) => `<div class="hstat in" style="animation-delay:${.3 + i * .1}s"><b data-k="${i}">${b}</b><span>${t}</span></div>`).join('');
+  if (FT === 'uni') sb.from('courses').select('code', { count: 'exact', head: true }).eq('active', true).then(({ count }) => { const b = $('#hstats b[data-k="1"]'); if (b) b.textContent = count || 1; });
+}
+$$('[data-pick]').forEach(b => b.onclick = () => { try { localStorage.setItem('mb_trk', b.dataset.pick); } catch (e) {} location.reload(); });
+$$('.pcard[data-trk]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('mb_trk', a.dataset.trk); } catch (e) {} }));
+
+const FAQ0 = [
+  ['كيف أشترك وأدفع؟', 'تختار باقتك، ثم تحوّل المبلغ عبر CliQ وترفع صورة الإيصال، فنفعّل اشتراكك خلال 15 دقيقة. وسيتوفّر الدفع بالبطاقة قريبًا.'],
   ['هل توجد دروس مجانية؟', 'نعم. الدرس الأول من كل وحدة متاح للجميع مع ملخّصه واختباره، حتى قبل إنشاء حساب.'],
   ['على كم جهاز أستطيع الدخول؟', 'يفتح حسابك على أيّ جهاز، غير أنّ كلّ ملف طالب يعمل على جهاز واحد في الوقت نفسه.'],
   ['هل الشرح وفق المنهاج الجديد؟', 'الدروس مبنيّة على أحدث طبعة من كتب المنهاج الأردني، ودروس التكميلي مبنيّة على طبعة 2025 الخاصّة به.'],
   ['ماذا أفعل إذا لم أفهم فكرة ما؟', 'هذا جزء طبيعي من التعلّم. أعد مشاهدة الفيديو، واقرأ شرح الإجابات في الاختبار، ثم احضر البثّ المباشر لنحلّ أسئلتك معًا.']
 ];
+const FAQ = FAQ0.filter(([q]) => !(FT === 'uni' && q.includes('المنهاج'))).map(([q, a]) => [q, FT === 'uni' ? a.replace('الدرس الأول من كل وحدة', 'الفصل الأول من كل مساق') : a]);
 $('#faq').innerHTML = FAQ.map(([q, a], i) => `<div class="q${i === 0 ? ' open' : ''}"><button type="button" aria-expanded="${i === 0}">${esc(q)}<i>${PLUS}</i></button><div class="a"><div>${esc(a)}</div></div></div>`).join('');
 $$('#faq .q button').forEach(b => b.onclick = () => { const q = b.parentElement; const o = q.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
 

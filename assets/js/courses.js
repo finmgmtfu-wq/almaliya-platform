@@ -1,12 +1,12 @@
 // تصفّح الدروس للجميع، بلا حساب. للمشترك تنفتح الدروس التي اشترك فيها.
 import { sb, session, profile } from './sb.js';
-import { $, $$, esc, GRADE, nLessons, SEM, currentSemester, unitsOf, semSeg, focusOf } from './ui.js';
+import { $, $$, esc, GRADE, nLessons, SEM, currentSemester, unitsOf, semSeg, focusOf, focusCached } from './ui.js';
 import { ministryText } from './ui.js';
 
 const qs = new URLSearchParams(location.search);
 const s = await session();
 const p = s ? await profile().catch(() => null) : null;
-const FOCUS = focusOf(p);
+const FOCUS = p ? focusOf(p) : focusCached();
 let track = FOCUS || (['tawjihi', 'school', 'uni'].includes(qs.get('t')) ? qs.get('t') : (p?.track || 'tawjihi'));
 if (FOCUS) document.getElementById('tracks')?.classList.add('hidden');
 let grade = +qs.get('g') || p?.grade || 9;

@@ -19,7 +19,11 @@ const applyTrk = (t) => { if (t) document.body.dataset.trk = t; else delete docu
 applyTrk(focusCached());
 const ARROW = '<span class="ar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>';
 session().then(async (s) => {
-  if (!s) { try { localStorage.removeItem('mb_trk'); } catch (e) {} applyTrk(null); return; }
+  if (!s) { // زائر: نحترم اختياره إن اختار مساره، ونعرض له رابط «عرض كل المسارات»
+    const sw = $('#trkSwitch'), v = focusCached() || (showAll() ? 'x' : null);
+    if (sw && v) { sw.hidden = false; sw.textContent = showAll() ? ' · العودة إلى مساري' : ' · عرض كل المسارات'; sw.onclick = (e) => { e.preventDefault(); try { showAll() ? sessionStorage.removeItem('mb_all') : sessionStorage.setItem('mb_all', '1'); } catch (er) {} location.reload(); }; }
+    return;
+  }
   const p = await profile().catch(() => null);
   const ft = p && !p.is_admin ? p.track : null;
   try { ft ? localStorage.setItem('mb_trk', ft) : localStorage.removeItem('mb_trk'); } catch (e) {}

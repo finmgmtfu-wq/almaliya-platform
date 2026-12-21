@@ -27,11 +27,11 @@
 <meta property="og:image:alt" content="المالية ببساطة — الأستاذ سهم العجارمة">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://finmgmtfu-wq.github.io/almaliya-platform/assets/img/og.jpg">
-<script type="module" src="assets/js/pwa.js?v=202612202204"></script>
+<script type="module" src="assets/js/pwa.js?v=202612210812"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=202612202204">
+<link rel="stylesheet" href="assets/css/app.css?v=202612210812">
 </head>
 <body>
 <style>
@@ -72,6 +72,9 @@
 .feat p{font-size:16.5px;line-height:1.85;margin:0;color:var(--ink2)}
 .num{width:76px;height:76px;border-radius:18px;background:var(--lime2);display:grid;place-items:center;font-size:32px;font-weight:700;color:var(--green);margin-bottom:22px}
 
+.tlead{font-size:clamp(20px,2.2vw,25px);font-weight:700;color:var(--ink);margin:6px 0 10px;line-height:1.5}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-size:15px;font-weight:600;color:var(--ink2)}.pick button{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer}.pick button:hover{background:var(--green);color:#fff}
+body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
 .paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .pcard{border-radius:30px;overflow:hidden;background:var(--peach);display:flex;flex-direction:column;transition:transform .35s}
 .pcard:hover{transform:translateY(-6px)}
@@ -187,24 +190,25 @@
   <span class="auth" id="authBtns"><a class="in" href="login.html">تسجيل الدخول</a><a class="cta sm" href="login.html?mode=signup">ابدأ مجانًا <span class="ar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></span>
   <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
-<script type="module" src="assets/js/shell.js?v=202612202204"></script>
+<script type="module" src="assets/js/shell.js?v=202612210812"></script>
 
 <main>
 <section class="hero"><div class="wrap">
   <div class="hgrid">
     <div>
-      <h1 class="in">تعلَّم المحاسبة والثقافة المالية خطوةً خطوة</h1>
-      <p class="lede in" style="animation-delay:.12s">دروس مصوّرة قصيرة، وملخّصات واضحة، واختبارات على نمط أسئلة الوزارة يرافق كلَّ إجابة فيها شرحٌ وافٍ. للتوجيهي، وللصفوف من السابع إلى الحادي عشر، ولطلبة الجامعة.</p>
+      <h1 class="in" data-x-uni="مساقات المحاسبة والمالية الجامعية، بفهمٍ يتراكم خطوةً خطوة" data-x-school="الثقافة المالية من السابع إلى الحادي عشر، خطوةً خطوة" data-x-tawjihi="الثقافة المالية للتوجيهي، على نمط امتحان الوزارة">تعلَّم المحاسبة والثقافة المالية خطوةً خطوة</h1>
+      <p class="lede in" style="animation-delay:.12s" data-x-uni="شرح منظّم لمساقات المحاسبة والمالية، بأمثلة محلولة خطوةً خطوة، واختبارات قصيرة تُظهر لك أين تقف قبل امتحانك. الفصل الأول من كل مساق مجاني." data-x-school="شرح مكتوب لكل درس من الكتاب المدرسي، وأسئلة على نمط الاختبارات يرافق كلَّ إجابة فيها تفسيرٌ وافٍ، وصفحة «ليلة الامتحان» لكل درس. الدرس الأول من كل وحدة مجاني." data-x-tawjihi="دروس مشروحة وفق الطبعة الجديدة من الكتاب، وأسئلة على نمط الوزارة يرافق كلَّ إجابة فيها شرحٌ وافٍ، ووزن كل درس في امتحان الوزارة، وامتحان تجريبي كامل. لجيل 2009 والتكميلي 2008.">دروس مصوّرة قصيرة، وملخّصات واضحة، واختبارات على نمط أسئلة الوزارة يرافق كلَّ إجابة فيها شرحٌ وافٍ. للتوجيهي، وللصفوف من السابع إلى الحادي عشر، ولطلبة الجامعة.</p>
       <div class="hbtns in" style="animation-delay:.24s"><a class="cta" href="login.html?mode=signup">ابدأ مجانًا <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a><a class="pill" style="background:#fff" href="#free">شاهد درسًا مجانيًا</a></div>
+      <div class="pick in" style="animation-delay:.3s"><span>أنا طالب في:</span><button type="button" data-pick="tawjihi">التوجيهي</button><button type="button" data-pick="school">الصفوف 7–11</button><button type="button" data-pick="uni">الجامعة</button></div>
     </div>
     <div class="photo in" style="animation-delay:.18s">
       <div class="fr"><img src="assets/img/sahm-photo.webp" alt="الأستاذ سهم العجارمة" fetchpriority="high"><img src="assets/img/hero/t09.webp" alt=""><img src="assets/img/hero/fam.webp" alt=""></div>
       <div class="badge"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-      <div class="fchip"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></i>الدرس الأول من كل وحدة مجاني</div>
+      <div class="fchip" id="fchip"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></i>الدرس الأول من كل وحدة مجاني</div>
       <div class="dots"><i></i><i></i><i></i></div>
     </div>
   </div>
-  <div class="hstats">
+  <div class="hstats" id="hstats">
     <div class="hstat in" style="animation-delay:.3s"><b>+70</b><span>درسًا مصوّرًا<br>وفق ترتيب الكتاب</span></div>
     <div class="hstat in" style="animation-delay:.4s"><b>3150</b><span>سؤالًا<br>مع شرح كل إجابة</span></div>
     <div class="hstat in" style="animation-delay:.5s"><b>3</b><span>مسارات: التوجيهي<br>والمدرسة والجامعة</span></div>
@@ -216,12 +220,12 @@
   <div class="feats">
     <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4z"/><path d="M17 10l4-2v8l-4-2"/></svg></div><h3>دروس مصوّرة قصيرة</h3><p>فيديو مركّز من 10 إلى 15 دقيقة لكل درس، بترتيب الكتاب نفسه، تعيده متى شئت حتى تتّضح الفكرة.</p></div>
     <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>ملخّص لكل درس</h3><p>أهمّ المفاهيم والتعريفات والجداول في صفحة واحدة، تعود إليها كلّما أردت أن تثبّت ما تعلّمته.</p></div>
-    <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></div><h3>اختبار بعد كل درس</h3><p>أسئلة على نمط الوزارة، ولكلّ إجابة شرح يبيّن سبب صحّتها وسبب خطأ البدائل؛ فالخطأ هنا فرصة لفهمٍ أعمق.</p></div>
-    <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg></div><h3>بثّ مباشر</h3><p>مراجعات وحلّ أسئلة وزارية مباشرةً من داخل المنصّة، وتبقى التسجيلات متاحة لك بعد البثّ.</p></div>
+    <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></div><h3>اختبار بعد كل درس</h3><p data-x-uni="أسئلة قصيرة بعد كل فصل، ولكلّ إجابة شرح يبيّن سبب صحّتها وسبب خطأ البدائل؛ فالخطأ هنا فرصة لفهمٍ أعمق.">أسئلة على نمط الوزارة، ولكلّ إجابة شرح يبيّن سبب صحّتها وسبب خطأ البدائل؛ فالخطأ هنا فرصة لفهمٍ أعمق.</p></div>
+    <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg></div><h3>بثّ مباشر</h3><p data-x-uni="مراجعات وحلّ تمارين المساق مباشرةً من داخل المنصّة، وتبقى التسجيلات متاحة لك بعد البثّ.">مراجعات وحلّ أسئلة وزارية مباشرةً من داخل المنصّة، وتبقى التسجيلات متاحة لك بعد البثّ.</p></div>
   </div>
 </div></section>
 
-<section class="sec" style="padding-top:10px" id="paths"><div class="wrap">
+<section class="sec nofocus" style="padding-top:10px" id="paths"><div class="wrap">
   <div class="center reveal"><h2 class="h2">اختر مسارك</h2><p class="sub" style="margin-bottom:0">يرى كلّ طالب الدروس والباقات الخاصّة بمساره، فيركّز جهده على ما يحتاج إليه فعلًا.</p></div>
   <div class="paths">
     <a class="pcard reveal" data-trk="tawjihi" href="courses.html?t=tawjihi"><div class="im"><img src="assets/img/paths/tawjihi.webp" alt="" loading="lazy"></div><div class="tx"><b>التوجيهي</b><small>جيل 2009 · التكميلي 2008</small><em>تصفّح الدروس ←</em></div></a>
@@ -265,19 +269,21 @@
   <div class="reveal"><h2 class="h2">لماذا المالية ببساطة؟</h2><p class="sub">لأنّ القدرة على فهم المحاسبة ليست موهبةً يولد بها بعض الطلبة دون غيرهم، بل مهارة تنمو بالتدرّب والشرح الجيّد.</p></div>
   <div class="feats">
     <div class="feat reveal"><div class="num">1</div><h3>أمثلة من حياتك</h3><p>نشرح المحاسبة بأمثلة تعرفها: البقالة، والمصروف، والقسط الشهري، فتقترب المفاهيم المجرّدة منك.</p></div>
-    <div class="feat reveal"><div class="num">2</div><h3>مطابق للمنهاج</h3><p>كلّ درس مرتبط بصفحات الكتاب، فتوجّه جهدك إلى المطلوب منك تمامًا.</p></div>
+    <div class="feat reveal"><div class="num">2</div><h3 data-x-uni="مرتّب كالمساق">مطابق للمنهاج</h3><p data-x-uni="يسير الشرح على ترتيب فصول المساق، فتعرف دائمًا أين تقف من المادة.">كلّ درس مرتبط بصفحات الكتاب، فتوجّه جهدك إلى المطلوب منك تمامًا.</p></div>
     <div class="feat reveal"><div class="num">3</div><h3>ترى تقدّمك</h3><p>تُحفظ نتيجة كلّ اختبار، فتعرف أين تقدّمت، وأيّ الدروس تستحقّ مراجعةً أخرى.</p></div>
-    <div class="feat reveal"><div class="num">4</div><h3>سعر في المتناول</h3><p>تدفع مرة واحدة للوحدة أو للمسار كاملًا، وتتّسع باقة العائلة لثلاثة طلاب.</p></div>
+    <div class="feat reveal"><div class="num">4</div><h3>سعر في المتناول</h3><p data-x-uni="تدفع مرة واحدة للفصل أو للمساق كاملًا، بلا اشتراك شهري." data-x-tawjihi="تدفع مرة واحدة للوحدة أو للفصل الدراسي كاملًا، بلا اشتراك شهري.">تدفع مرة واحدة للوحدة أو للمسار كاملًا، وتتّسع باقة العائلة لثلاثة طلاب.</p></div>
   </div>
 </div></section>
 
 <section class="sec" style="padding-top:10px" id="teacher"><div class="wrap teacher">
-  <div class="tpic reveal"><img src="assets/img/sahm-cut.webp" alt="الأستاذ سهم هلالات العجارمة" loading="lazy"></div>
+  <div class="tpic reveal"><img src="assets/img/sahm-cut.webp" alt="الباحث سهم هلالات" loading="lazy"></div>
   <div class="reveal">
     <span class="kicker">عن المعلّم</span>
-    <h2 class="h2" style="margin-top:8px">الأستاذ سهم هلالات العجارمة</h2>
-    <p class="sub">معلّم الثقافة المالية، يحمل الماجستير في الإدارة المالية، ويؤمن بأنّ كلّ طالب قادر على إتقان المحاسبة حين يجد شرحًا واضحًا، ووقتًا كافيًا للتدرّب، ومن يشجّعه على المحاولة من جديد.</p>
-    <div class="creds"><span>ماجستير الإدارة المالية</span><span>بكالوريوس العلوم المالية والمصرفية</span><span>معلّم الثقافة المالية</span></div>
+    <h2 class="h2" style="margin-top:8px">الباحث سهم هلالات</h2>
+    <p class="tlead">حين تُشرح المحاسبة بوضوح، تصبح لغةً يتقنها كلّ طالب.</p>
+    <p class="sub">متخصّص في الإدارة المالية، يجمع بين قاعة الجامعة وغرفة الصف: يحاضر في الإدارة المالية في جامعة فلوريدا العالمية، ويرافق طلبة التوجيهي في الثقافة المالية خطوةً بخطوة. يؤمن بأنّ كلّ طالب قادر على إتقان المحاسبة حين يجد شرحًا واضحًا، ووقتًا كافيًا للتدرّب، ومن يشجّعه على المحاولة من جديد.</p>
+    <p class="sub"><b>صفٌّ بلا جدران.</b> يدرّس مباشرةً عبر Zoom وMicrosoft Teams، ويبني بنفسه أدواته الرقمية: اختبارات تفاعلية، ومتابعة دقيقة لأداء كلّ طالب، وتمارين مصمَّمة على مقاس الامتحان. ويسخّر أحدث التقنيات، ومنها الذكاء الاصطناعي، لتصل إلى الطالب شروحٌ أوضح وتدريبٌ أذكى. الشرح شرحُه، والتقنية في خدمته.</p>
+    <div class="creds"><span>ماجستير الإدارة المالية</span><span>محاضر في جامعة فلوريدا العالمية</span><span>معلّم الثقافة المالية</span></div>
   </div>
 </div></section>
 
@@ -286,7 +292,7 @@
     <div>
       <span class="kicker" style="color:var(--lime)">● بثّ مباشر من داخل المنصّة</span>
       <h2 style="margin:8px 0 10px">نراجع معًا قبل الامتحان</h2>
-      <p class="muted" id="liveTitle" style="margin:0">مراجعات وحلّ أسئلة وزارية. يبدأ البثّ القادم بعد:</p>
+      <p class="muted" id="liveTitle" style="margin:0" data-x-uni="مراجعات وحلّ تمارين المساق. يبدأ البثّ القادم بعد:">مراجعات وحلّ أسئلة وزارية. يبدأ البثّ القادم بعد:</p>
       <div class="cd" id="cd"><div><b>--</b><span>ثانية</span></div><div><b>--</b><span>دقيقة</span></div><div><b>--</b><span>ساعة</span></div><div><b>--</b><span>يوم</span></div></div>
       <p class="muted hidden" id="liveNone" style="margin-top:14px">سنعلن موعد البثّ القادم قريبًا.</p>
       <p style="margin:24px 0 0"><a class="pill" href="live.html">مواعيد البثّ</a></p>
@@ -322,6 +328,6 @@
   <div class="bot"><span>© المالية ببساطة · الأستاذ سهم هلالات العجارمة</span><span>المحتوى مبنيّ على كتب المنهاج الأردني<a href="#" id="trkSwitch" class="trk-sw" hidden></a></span></div>
 </div></footer>
 
-<script type="module" src="assets/js/home.js?v=202612202204"></script>
+<script type="module" src="assets/js/home.js?v=202612210812"></script>
 </body>
 </html>

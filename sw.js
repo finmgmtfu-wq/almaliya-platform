@@ -1,6 +1,6 @@
 // المالية ببساطة — عامل الخدمة: بيخلي المنصة تفتح كتطبيق وبتسرّع الصفحات
 // لا يخزّن أي بيانات من سوبابيس (الحسابات والدروس بتنجاب من النت دايماً)
-const VERSION = '202612202204';
+const VERSION = '202612210812';
 const CACHE = 'mb-' + VERSION;
 const CORE = ['./', 'index.html', 'app.html', 'login.html', 'lesson.html', 'pricing.html', 'live.html', 'account.html', 'offline.html',
   'assets/css/app.css', 'assets/js/sb.js', 'assets/js/ui.js', 'assets/js/config.js', 'assets/js/student.js', 'assets/js/pwa.js',
