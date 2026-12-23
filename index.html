@@ -27,11 +27,11 @@
 <meta property="og:image:alt" content="المالية ببساطة — الأستاذ سهم العجارمة">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://finmgmtfu-wq.github.io/almaliya-platform/assets/img/og.jpg">
-<script type="module" src="assets/js/pwa.js?v=202612211711"></script>
+<script type="module" src="assets/js/pwa.js?v=202612211741"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=202612211711">
+<link rel="stylesheet" href="assets/css/app.css?v=202612211741">
 </head>
 <body>
 <style>
@@ -180,6 +180,61 @@ body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
   .q button{font-size:17.5px}
   .band{grid-template-columns:1fr;padding:40px 26px 0}.band h2{font-size:32px}.band .txt{padding-bottom:0}.band img{max-height:250px}
 }
+
+body:not([data-trk]) .only{display:none!important}
+/* ===== مسار المدرسة: خطوات الدرس ===== */
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;counter-reset:st}
+.st4{border-radius:28px;padding:26px 22px 24px;position:relative;min-height:230px;display:flex;flex-direction:column;gap:10px;transition:transform .3s}
+.st4:hover{transform:translateY(-4px) rotate(-.6deg)}
+.st4:nth-child(1){background:var(--lime2)}.st4:nth-child(2){background:var(--peach)}.st4:nth-child(3){background:#E3F1E6}.st4:nth-child(4){background:var(--green);color:#fff}
+.st4 .n{font-size:15px;font-weight:700;opacity:.7}
+.st4 .ic{width:58px;height:58px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:30px}
+.st4:nth-child(4) .ic{background:var(--lime)}
+.st4 h3{font-size:21px;margin:4px 0 0}
+.st4 p{font-size:15.5px;line-height:1.75;margin:0;opacity:.92}
+/* ===== لعبة المصروف ===== */
+.game{background:#fff;border:1px solid var(--line);border-radius:34px;padding:34px;display:grid;grid-template-columns:1fr 1.05fr;gap:34px;align-items:center}
+.game .wallet{display:inline-flex;align-items:center;gap:10px;background:var(--lime2);color:var(--green);font-weight:700;border-radius:999px;padding:8px 16px;font-size:16px}
+.gstage{background:var(--cream);border:1px solid var(--line);border-radius:28px;padding:22px;min-height:360px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.gtop{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;color:var(--ink2)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#E4DCCB}.dots i.ok{background:var(--green)}.dots i.no{background:var(--orange)}.dots i.cur{background:var(--ink);transform:scale(1.25)}
+.gcard{background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .35s,opacity .35s}
+.gcard .em{font-size:64px;line-height:1.1}
+.gcard b{font-size:22px;color:var(--ink)}
+.gcard .pr{font-size:16px;color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums}
+.gcard.out-l{transform:translateX(-120%) rotate(-12deg);opacity:0}.gcard.out-r{transform:translateX(120%) rotate(12deg);opacity:0}
+.gcard.shake{animation:shk .45s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gbtns button{border:0;border-radius:18px;padding:16px 10px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;transition:transform .15s}
+.gbtns button:active{transform:scale(.96)}
+.gb-need{background:var(--green);color:#fff}.gb-want{background:var(--orange);color:#fff}
+.gb-need small,.gb-want small{display:block;font-size:13px;font-weight:600;opacity:.85}
+.gmsg{min-height:52px;font-size:15.5px;line-height:1.7;font-weight:600;color:var(--mut);margin:0}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14.5px}
+.bins div{border-radius:16px;padding:10px 12px;background:#fff;border:1px dashed var(--line);min-height:46px}
+.bins b{display:block;font-size:13px;color:var(--mut)}
+.bins span{display:inline-block;font-size:22px;margin-inline-end:2px}
+.jarw{display:flex;gap:22px;align-items:center}
+.jar{width:120px;height:150px;border:4px solid var(--ink);border-top-width:10px;border-radius:18px 18px 34px 34px;position:relative;overflow:hidden;background:#fff;flex:none}
+.jar i{position:absolute;inset:auto 0 0 0;height:0;background:var(--lime);transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.jar em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:34px}
+.gres{font-size:17px;line-height:1.8;margin:0}
+.gres b{color:var(--green)}
+.rng{width:100%;accent-color:var(--green);height:28px}
+.stars{font-size:22px;letter-spacing:2px}
+.why4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.w4{border-radius:26px;padding:24px;background:#fff;border:1px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+.w4 .ic{width:56px;height:56px;border-radius:16px;background:var(--lime2);display:grid;place-items:center;font-size:28px;flex:none}
+.w4 h3{margin:2px 0 6px;font-size:19.5px;color:var(--green)}
+.w4 p{margin:0;font-size:15.5px;line-height:1.8;color:var(--ink2)}
+.w4 a{color:var(--green);font-weight:700}
+@media (max-width:900px){
+  .steps4{grid-template-columns:1fr 1fr}
+  .game{grid-template-columns:1fr;padding:22px 16px;gap:20px}
+  .why4{grid-template-columns:1fr}
+}
+@media (max-width:520px){.steps4{grid-template-columns:1fr}.st4{min-height:0}.jarw{gap:14px}.jar{width:80px;height:106px}.jar em{font-size:26px}}
 </style>
 
 <div class="offer hidden" id="offerBar"></div>
@@ -190,7 +245,7 @@ body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
   <span class="auth" id="authBtns"><a class="in" href="login.html">تسجيل الدخول</a><a class="cta sm" href="login.html?mode=signup">ابدأ مجانًا <span class="ar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></span>
   <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
-<script type="module" src="assets/js/shell.js?v=202612211711"></script>
+<script type="module" src="assets/js/shell.js?v=202612211741"></script>
 
 <main>
 <section class="hero"><div class="wrap">
@@ -215,13 +270,24 @@ body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap split">
+<section class="sec" data-trk="tawjihi uni"><div class="wrap split">
   <div class="reveal"><h2 class="h2">كيف نتعلّم معًا</h2><p class="sub">يمضي كلّ درس في خطوات ثابتة: تشاهد الفيديو، ثم تقرأ الملخّص، ثم تختبر فهمك. وإذا استعصت عليك فكرة، فالبثّ المباشر موعدنا لنفكّر فيها معًا.</p><a class="pill" href="#free">جرّب الدرس الأول مجانًا</a></div>
   <div class="feats">
     <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4z"/><path d="M17 10l4-2v8l-4-2"/></svg></div><h3>دروس مصوّرة قصيرة</h3><p>فيديو مركّز من 10 إلى 15 دقيقة لكل درس، بترتيب الكتاب نفسه، تعيده متى شئت حتى تتّضح الفكرة.</p></div>
     <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>ملخّص لكل درس</h3><p>أهمّ المفاهيم والتعريفات والجداول في صفحة واحدة، تعود إليها كلّما أردت أن تثبّت ما تعلّمته.</p></div>
     <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></div><h3>اختبار بعد كل درس</h3><p data-x-uni="أسئلة قصيرة بعد كل فصل، ولكلّ إجابة شرح يبيّن سبب صحّتها وسبب خطأ البدائل؛ فالخطأ هنا فرصة لفهمٍ أعمق.">أسئلة على نمط الوزارة، ولكلّ إجابة شرح يبيّن سبب صحّتها وسبب خطأ البدائل؛ فالخطأ هنا فرصة لفهمٍ أعمق.</p></div>
     <div class="feat reveal"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg></div><h3>بثّ مباشر</h3><p data-x-uni="مراجعات وحلّ تمارين المساق مباشرةً من داخل المنصّة، وتبقى التسجيلات متاحة لك بعد البثّ.">مراجعات وحلّ أسئلة وزارية مباشرةً من داخل المنصّة، وتبقى التسجيلات متاحة لك بعد البثّ.</p></div>
+  </div>
+</div></section>
+
+<section class="sec only" data-trk="school"><div class="wrap">
+  <div class="reveal"><span class="kicker">كيف يسير الدرس؟</span><h2 class="h2" style="margin-top:8px">درسك في أربع خطوات صغيرة</h2>
+  <p class="sub" style="margin-bottom:0;max-width:640px">لا صفحات طويلة مملّة: كلّ درس مقسّم إلى أفكار قصيرة، وبعد كلّ فكرة سؤال سريع يخبرك فورًا هل فهمتها.</p></div>
+  <div class="steps4">
+    <div class="st4 reveal"><span class="n">الخطوة 1</span><div class="ic">📖</div><h3>اقرأ فكرة قصيرة</h3><p>شرح بلغة واضحة وأمثلة من يومك: مصروفك، وحصّالتك، ومشترياتك.</p></div>
+    <div class="st4 reveal"><span class="n">الخطوة 2</span><div class="ic">⚡</div><h3>أجب بسرعة</h3><p>سؤال واحد بعد كلّ فكرة. أخطأت؟ لديك محاولة ثانية وتلميح يساعدك.</p></div>
+    <div class="st4 reveal"><span class="n">الخطوة 3</span><div class="ic">🏁</div><h3>املأ شريط الإتقان</h3><p>كلّما أتقنت فكرة امتلأ الشريط: «أتقنت 3 من 5»، حتى تُنهي الدرس كلّه.</p></div>
+    <div class="st4 reveal"><span class="n">الخطوة 4</span><div class="ic">🌙</div><h3>ليلة الاختبار</h3><p>صفحة مراجعة لكلّ درس تقرؤها في دقائق قبل اختبارك المدرسي، ويمكنك طباعتها.</p></div>
   </div>
 </div></section>
 
@@ -245,12 +311,12 @@ body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
   </div>
 </div></section>
 
-<section class="sec" style="padding-top:10px" id="try"><div class="wrap">
+<section class="sec" style="padding-top:10px" id="try" data-trk="tawjihi uni"><div class="wrap">
   <div class="try reveal">
     <div>
       <span class="kicker">جرّب بنفسك</span>
       <h2 class="h2" style="font-size:38px;margin-top:8px">سجّل قيدك الأول</h2>
-      <p class="sub" style="margin:16px 0 20px">اشترت شركةٌ سيارةً بمبلغ 10,000 دينار، ودفعت الثمن بشيك. اسحب كلّ حساب إلى جهته الصحيحة، أو اضغط عليه ثم اضغط على الجهة.</p>
+      <p class="sub" id="tryQ" style="margin:16px 0 20px">اشترت شركةٌ سيارةً بمبلغ 10,000 دينار، ودفعت الثمن بشيك. اسحب كلّ حساب إلى جهته الصحيحة، أو اضغط عليه ثم اضغط على الجهة.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pill acc-pill" draggable="true" data-acc="car">ح/ السيارة</button><button class="pill acc-pill" draggable="true" data-acc="bank">ح/ البنك</button><button class="link" id="tryReset" type="button" style="margin-inline-start:8px">إعادة المحاولة</button></div>
       <p id="tryMsg" class="muted">لا تقلق من الخطأ؛ كلّ محاولة تقرّبك من الفهم.</p>
     </div>
@@ -265,12 +331,34 @@ body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
   </div>
 </div></section>
 
-<section class="sec" style="padding-top:10px"><div class="wrap split">
+<section class="sec only" style="padding-top:10px" id="play" data-trk="school"><div class="wrap">
+  <div class="game reveal">
+    <div>
+      <span class="kicker">العب وتعلّم</span>
+      <h2 class="h2" style="font-size:clamp(30px,4vw,40px);margin-top:8px">تحدّي المصروف</h2>
+      <p class="sub" style="margin:14px 0 18px">مصروفك هذا الأسبوع خمسة دنانير. أمامك ستّ مشتريات: قرّر في كلّ مرة هل هي <b>حاجة</b> لا تستغني عنها، أم <b>رغبة</b> يمكنك تأجيلها. ثم اجمع ما يتبقّى في حصّالتك لتشتري ما تحلم به.</p>
+      <span class="wallet">👛 مصروف الأسبوع: <span id="gWallet">5.00</span> د.أ</span>
+      <p class="muted" style="margin-top:16px;font-size:15px">هذا ما يتعلّمه طلبة السابع في درس «الحاجات والرغبات»، ونكمله معًا في دروس الادّخار والميزانية.</p>
+    </div>
+    <div class="gstage" id="gStage" aria-live="polite"></div>
+  </div>
+</div></section>
+<section class="sec only" style="padding-top:10px" data-trk="school"><div class="wrap">
+  <div class="reveal" style="margin-bottom:26px"><h2 class="h2">مصمَّمة لطلبة المدارس</h2></div>
+  <div class="why4">
+    <div class="w4 reveal"><div class="ic">🎒</div><div><h3>على ترتيب كتابك المدرسي</h3><p>دروس الصفوف من السابع إلى الحادي عشر، كلّ درس في مكانه من الكتاب، فلا تضيع وقتك في غير المطلوب.</p></div></div>
+    <div class="w4 reveal"><div class="ic">🎯</div><div><h3>أسئلة تشبه اختبارك</h3><p>بعد كلّ درس اختبار قصير، ولكلّ إجابة تفسير يوضّح لماذا هي صحيحة، ولماذا أخطأت إن أخطأت.</p></div></div>
+    <div class="w4 reveal"><div class="ic">📒</div><div><h3>ملزمة لكلّ فصل</h3><p>ملخّص الفصل كاملًا مع أسئلته في ملف PDF واحد للمشتركين. <a href="booklets.html">تصفّح الملازم</a></p></div></div>
+    <div class="w4 reveal"><div class="ic">👨‍👩‍👧</div><div><h3>باقة للإخوة معًا</h3><p>حساب واحد يتّسع لثلاثة إخوة، لكلّ واحد منهم ملفّه وصفّه ونتائجه.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:10px" data-trk="tawjihi uni"><div class="wrap split">
   <div class="reveal"><h2 class="h2">لماذا المالية ببساطة؟</h2><p class="sub">لأنّ القدرة على فهم المحاسبة ليست موهبةً يولد بها بعض الطلبة دون غيرهم، بل مهارة تنمو بالتدرّب والشرح الجيّد.</p></div>
   <div class="feats">
-    <div class="feat reveal"><div class="num">1</div><h3>أمثلة من حياتك</h3><p>نشرح المحاسبة بأمثلة تعرفها: البقالة، والمصروف، والقسط الشهري، فتقترب المفاهيم المجرّدة منك.</p></div>
+    <div class="feat reveal"><div class="num">1</div><h3 data-x-uni="أمثلة من بيئة الأعمال">أمثلة من حياتك</h3><p data-x-uni="نشرح كلّ قاعدة بمثال من منشأة تجارية أو خدمية، فترى كيف تُطبَّق المعالجة المحاسبية في العمل الحقيقي." data-x-tawjihi="نشرح المحاسبة بأمثلة تعرفها: البقالة، والمصروف، والقسط الشهري، ثم ننقلك إلى السؤال كما يأتي في امتحان الوزارة.">نشرح المحاسبة بأمثلة تعرفها: البقالة، والمصروف، والقسط الشهري، فتقترب المفاهيم المجرّدة منك.</p></div>
     <div class="feat reveal"><div class="num">2</div><h3 data-x-uni="مرتّب كالمساق">مطابق للمنهاج</h3><p data-x-uni="يسير الشرح على ترتيب فصول المساق، فتعرف دائمًا أين تقف من المادة.">كلّ درس مرتبط بصفحات الكتاب، فتوجّه جهدك إلى المطلوب منك تمامًا.</p></div>
-    <div class="feat reveal"><div class="num">3</div><h3>ترى تقدّمك</h3><p>تُحفظ نتيجة كلّ اختبار، فتعرف أين تقدّمت، وأيّ الدروس تستحقّ مراجعةً أخرى.</p></div>
+    <div class="feat reveal"><div class="num">3</div><h3 data-x-tawjihi="تعرف وزن كل درس">ترى تقدّمك</h3><p data-x-tawjihi="بجانب كلّ درس عدد أسئلته في امتحانات الوزارة السابقة، فتوزّع وقتك على ما يستحقّ، وتُحفظ نتيجة كلّ اختبار لتعرف أين تقف.">تُحفظ نتيجة كلّ اختبار، فتعرف أين تقدّمت، وأيّ الدروس تستحقّ مراجعةً أخرى.</p></div>
     <div class="feat reveal"><div class="num">4</div><h3>سعر في المتناول</h3><p data-x-uni="تدفع مرة واحدة للفصل أو للمساق كاملًا، بلا اشتراك شهري." data-x-tawjihi="تدفع مرة واحدة للوحدة أو للفصل الدراسي كاملًا، بلا اشتراك شهري.">تدفع مرة واحدة للوحدة أو للمسار كاملًا، وتتّسع باقة العائلة لثلاثة طلاب.</p></div>
   </div>
 </div></section>
@@ -280,9 +368,10 @@ body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
   <div class="reveal">
     <span class="kicker">عن المعلّم</span>
     <h2 class="h2" style="margin-top:8px">الباحث سهم هلالات</h2>
-    <p class="tlead">حين تُشرح المحاسبة بوضوح، تصبح لغةً يتقنها كلّ طالب.</p>
-    <p class="sub">متخصّص في الإدارة المالية، يجمع بين قاعة الجامعة وغرفة الصف: يحاضر في الإدارة المالية في جامعة فلوريدا العالمية، ويرافق طلبة التوجيهي في الثقافة المالية خطوةً بخطوة. يؤمن بأنّ كلّ طالب قادر على إتقان المحاسبة حين يجد شرحًا واضحًا، ووقتًا كافيًا للتدرّب، ومن يشجّعه على المحاولة من جديد.</p>
-    <p class="sub"><b>صفٌّ بلا جدران.</b> يدرّس مباشرةً عبر Zoom وMicrosoft Teams، ويبني بنفسه أدواته الرقمية: اختبارات تفاعلية، ومتابعة دقيقة لأداء كلّ طالب، وتمارين مصمَّمة على مقاس الامتحان. ويسخّر أحدث التقنيات، ومنها الذكاء الاصطناعي، لتصل إلى الطالب شروحٌ أوضح وتدريبٌ أذكى. الشرح شرحُه، والتقنية في خدمته.</p>
+    <p class="tlead" data-x-school="المال ليس سرًّا للكبار فقط؛ يمكنك أن تفهمه من الآن." data-x-uni="من قاعة الجامعة إلى شاشتك: المساق نفسه، بشرح أهدأ ووقتٍ أطول.">حين تُشرح المحاسبة بوضوح، تصبح لغةً يتقنها كلّ طالب.</p>
+    <p class="sub" data-x-school="معلّم الثقافة المالية لطلبة المدارس، ومتخصّص في الإدارة المالية. يحبّ أن يشرح المال بأمثلة من يومك: مصروفك، وحصّالتك، وأوّل شيء تشتريه بنفسك. يؤمن بأنّ الخطأ جزء من التعلّم، وأنّ كلّ سؤال تسأله يقرّبك من الفهم." data-x-uni="محاضر في الإدارة المالية في جامعة فلوريدا العالمية، يحمل ماجستير الإدارة المالية ويُعِدّ لدكتوراه في إدارة الأعمال. يقدّم مساقات المحاسبة والمالية بالترتيب الذي تُدرَّس به في الجامعة، مع أمثلة محلولة خطوةً خطوة وتمارين على نمط اختبارات المساق.">متخصّص في الإدارة المالية، يجمع بين قاعة الجامعة وغرفة الصف: يحاضر في الإدارة المالية في جامعة فلوريدا العالمية، ويرافق طلبة التوجيهي في الثقافة المالية خطوةً بخطوة. يؤمن بأنّ كلّ طالب قادر على إتقان المحاسبة حين يجد شرحًا واضحًا، ووقتًا كافيًا للتدرّب، ومن يشجّعه على المحاولة من جديد.</p>
+    <p class="sub" data-trk="tawjihi uni"><b>صفٌّ بلا جدران.</b> يدرّس مباشرةً عبر Zoom وMicrosoft Teams، ويبني بنفسه أدواته الرقمية: اختبارات تفاعلية، ومتابعة دقيقة لأداء كلّ طالب، وتمارين مصمَّمة على مقاس الامتحان. ويسخّر أحدث التقنيات، ومنها الذكاء الاصطناعي، لتصل إلى الطالب شروحٌ أوضح وتدريبٌ أذكى. الشرح شرحُه، والتقنية في خدمته.</p>
+    <p class="sub only" data-trk="school"><b>تعلَّم من البيت.</b> يدرّس مباشرةً عبر الإنترنت، ويصمّم بنفسه الاختبارات التفاعلية في المنصّة، ليعرف كلّ طالب أين تقدّم وماذا يراجع.</p>
     <div class="creds"><span>ماجستير الإدارة المالية</span><span>محاضر في جامعة فلوريدا العالمية</span><span>معلّم الثقافة المالية</span></div>
   </div>
 </div></section>
@@ -292,7 +381,7 @@ body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
     <div>
       <span class="kicker" style="color:var(--lime)">● بثّ مباشر من داخل المنصّة</span>
       <h2 style="margin:8px 0 10px">نراجع معًا قبل الامتحان</h2>
-      <p class="muted" id="liveTitle" style="margin:0" data-x-uni="مراجعات وحلّ تمارين المساق. يبدأ البثّ القادم بعد:">مراجعات وحلّ أسئلة وزارية. يبدأ البثّ القادم بعد:</p>
+      <p class="muted" id="liveTitle" style="margin:0" data-x-school="حصص مراجعة وحلّ أسئلة قبل اختباراتك المدرسية. تبدأ الحصّة القادمة بعد:" data-x-uni="مراجعات وحلّ تمارين المساق. يبدأ البثّ القادم بعد:">مراجعات وحلّ أسئلة وزارية. يبدأ البثّ القادم بعد:</p>
       <div class="cd" id="cd"><div><b>--</b><span>ثانية</span></div><div><b>--</b><span>دقيقة</span></div><div><b>--</b><span>ساعة</span></div><div><b>--</b><span>يوم</span></div></div>
       <p class="muted hidden" id="liveNone" style="margin-top:14px">سنعلن موعد البثّ القادم قريبًا.</p>
       <p style="margin:24px 0 0"><a class="pill" href="live.html">مواعيد البثّ</a></p>
@@ -313,7 +402,7 @@ body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
 </div></section>
 
 <div class="wrap"><div class="band reveal">
-  <div class="txt"><h2>ابدأ اليوم بالدرس الأول مجانًا</h2><p>كلّ خبير كان مبتدئًا يومًا ما. أنشئ حسابك في دقيقة، وخذ خطوتك الأولى.</p>
+  <div class="txt"><h2 data-x-uni="ابدأ بالفصل الأول من مساقك مجانًا">ابدأ اليوم بالدرس الأول مجانًا</h2><p data-x-school="أنشئ حسابك في دقيقة، أو اطلب من وليّ أمرك أن ينشئه لك، وجرّب الدرس الأول من أيّ وحدة." data-x-tawjihi="كلّ خبير كان مبتدئًا يومًا ما. ابدأ اليوم، فكلّ درس تُتقنه الآن يقرّبك من علامتك في امتحان الوزارة." data-x-uni="أنشئ حسابك في دقيقة، وافتح الفصل الأول من مساقك كاملًا مع تمارينه.">كلّ خبير كان مبتدئًا يومًا ما. أنشئ حسابك في دقيقة، وخذ خطوتك الأولى.</p>
     <a class="cta" href="login.html?mode=signup" style="background:var(--lime);color:var(--ink)">ابدأ مجانًا <span class="ar" style="color:var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></div>
   <img src="assets/img/sahm-cut.webp" alt="" loading="lazy">
 </div></div>
@@ -328,6 +417,6 @@ body[data-trk] .pick,body[data-trk] .nofocus{display:none!important}
   <div class="bot"><span>© المالية ببساطة · الأستاذ سهم هلالات العجارمة</span><span>المحتوى مبنيّ على كتب المنهاج الأردني<a href="#" id="trkSwitch" class="trk-sw" hidden></a></span></div>
 </div></footer>
 
-<script type="module" src="assets/js/home.js?v=202612211711"></script>
+<script type="module" src="assets/js/home.js?v=202612211741"></script>
 </body>
 </html>

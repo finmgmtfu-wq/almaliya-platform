@@ -131,10 +131,14 @@ async function sendCliq() {
     const row = { account_id: p.id, plan_code: chosen.code, amount: pr.v, currency: 'JOD', method: 'cliq', payer_name: $('#payer').value.trim(), receipt_path: path };
     if (chosen.needs_unit) row.unit_id = +$('#unitSel').value;
     if (chosen.needs_grade) row.grade = +$('#gradeSel').value;
-    const { error } = await sb.from('payment_requests').insert(row);
+    const { data: ins, error } = await sb.from('payment_requests').insert(row).select('id').single();
     if (error) throw error;
+    const link = new URL('admin.html#pay=' + ins.id, location.href).href;
+    const wa = 'https://wa.me/962777478595?text=' + encodeURIComponent(`السلام عليكم، أرسلت إيصال اشتراك في «المالية ببساطة».\nالاسم: ${p.full_name || ''}\nالباقة: ${chosen.title}\nالمبلغ: ${pr.v} د.أ\nرابط التفعيل: ${link}`);
     $('#pay').innerHTML = `<div class="sheet" style="padding:26px;text-align:center"><div class="stamp" style="margin:0 auto 14px">وصل ✓</div>
-      <b style="font-size:24px;color:var(--green)">وصلنا طلبك</b><p class="muted">سنراجع التحويل ونفعّل اشتراكك خلال 15 دقيقة. تابع حالة الطلب من <a class="link" href="account.html">حسابي</a>. وإلى ذلك الحين، الدروس المجانية بانتظارك.</p></div>`;
+      <b style="font-size:24px;color:var(--green)">وصلنا طلبك</b><p class="muted">سنراجع التحويل ونفعّل اشتراكك خلال 15 دقيقة. لتسريع التفعيل، أرسل لنا رسالة جاهزة عبر واتساب بضغطة واحدة.</p>
+      <p><a class="btn solid" href="${wa}" target="_blank" rel="noopener">أبلغنا عبر واتساب لتفعيل أسرع</a></p>
+      <p class="muted" style="font-size:15px">تابع حالة الطلب من <a class="link" href="account.html">حسابي</a>، وإلى ذلك الحين، الدروس المجانية بانتظارك.</p></div>`;
   } catch (e) { err.textContent = errText(e); btn.disabled = false; }
 }
 

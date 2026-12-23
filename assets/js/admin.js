@@ -10,13 +10,15 @@ async function init() {
   $('#tabs').innerHTML = TABS.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join('');
   $$('#tabs button').forEach(b => b.onclick = () => go(b.dataset.k));
   [{ data: PLANS }, { data: UNITS }] = await Promise.all([sb.from('plans').select('*').order('track').order('sort'), sb.from('units').select('*').order('track').order('grade').order('seq')]);
-  go(location.hash.slice(1) || 'home');
+  const [k0, arg] = location.hash.slice(1).split('=');
+  go(k0 || 'home', arg);
+  liveAlerts();
 }
-function go(k) {
-  location.hash = k;
+function go(k, arg) {
+  if (!arg) location.hash = k;
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
   const v = $('#view'); v.innerHTML = '<p class="muted">جارٍ التحميل…</p>';
-  ({ home, pay, students, lessons, questions, live, plans, books })[k]?.(v);
+  k === 'pay' ? pay(v, 'pending', arg) : ({ home, pay, students, lessons, questions, live, plans, books })[k]?.(v);
 }
 const semL = (n) => n === 1 ? 'ف1' : n === 2 ? 'ف2' : 'الفصلان';
 const planTitle = (c) => { const p = PLANS.find(x => x.code === c); return p ? `${p.title} (${p.track === 'tawjihi' ? (p.cohort === '2008' ? 'التكميلي' : 'التوجيهي 2009') : p.track === 'school' ? '7–11' : 'جامعة'}${p.track !== 'uni' && 'semester' in p ? ' · ' + semL(p.semester) : ''})` : c; };
@@ -36,12 +38,12 @@ async function home(v) {
 }
 
 // ================= طلبات الدفع =================
-async function pay(v, status = 'pending') {
+async function pay(v, status = 'pending', focus = null) {
   const { data: rs, error } = await sb.from('payment_requests').select('*, profiles(full_name,phone,track,cohort), units(title,seq)').eq('status', status).order('created_at', { ascending: status === 'pending' }).limit(100);
   if (error) return v.innerHTML = `<p class="err">${esc(errText(error))}</p>`;
   v.innerHTML = `<div class="seg" style="display:inline-flex;margin-bottom:16px">${[['pending', 'قيد المراجعة'], ['approved', 'مفعّلة'], ['rejected', 'مرفوضة']].map(([k, l]) => `<button data-s="${k}" class="${k === status ? 'on' : ''}">${l}</button>`).join('')}</div>
     <table class="ledger"><thead><tr><th>التاريخ</th><th>الطالب</th><th>الباقة</th><th>المبلغ</th><th>المحوِّل</th><th>الإيصال</th><th></th></tr></thead><tbody>
-    ${(rs || []).map(r => `<tr><td class="mono" style="font-size:13px">${esc(fmtDate(r.created_at))}</td>
+    ${(rs || []).map(r => `<tr data-id="${r.id}"><td class="mono" style="font-size:13px">${esc(fmtDate(r.created_at))}</td>
       <td><b>${esc(r.profiles?.full_name || '')}</b><br><span class="muted mono" style="font-size:12px" dir="ltr">${esc(r.profiles?.phone || '')}</span></td>
       <td>${esc(planTitle(r.plan_code))}${r.units ? '<br><span class="muted" style="font-size:13px">' + esc(r.units.seq + '. ' + r.units.title) + '</span>' : ''}${r.grade ? '<br><span class="muted">الصف ' + GRADE[r.grade] + '</span>' : ''}</td>
       <td class="mono">${r.amount} ${r.currency === 'JOD' ? 'د.أ' : '$'}</td><td>${esc(r.payer_name || '')}</td>
@@ -61,7 +63,48 @@ async function pay(v, status = 'pending') {
     const note = prompt('سبب الرفض (سيظهر للطالب):', 'لم يصلنا التحويل، يُرجى التواصل معنا عبر واتساب.'); if (note === null) return;
     const { error } = await sb.rpc('reject_payment', { p_request: b.dataset.no, p_note: note });
     if (error) return toast(errText(error), true); toast('رُفض الطلب'); pay(v, status);
-  });
+  });  if (focus) {
+    const r = (rs || []).find(x => String(x.id) === String(focus));
+    if (!r) { const { data: o } = await sb.from('payment_requests').select('status').eq('id', focus).maybeSingle();
+      toast(o ? (o.status === 'approved' ? 'هذا الطلب مفعَّل مسبقًا ✓' : 'هذا الطلب مرفوض مسبقًا') : 'الطلب غير موجود'); return; }
+    const tr = $(`tr[data-id="${r.id}"]`, v); tr.style.background = 'var(--lime2)';
+    const card = document.createElement('div'); card.className = 'card'; card.style.cssText = 'margin-bottom:18px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;border:2px solid var(--green)';
+    card.innerHTML = `<div id="fRc" style="width:150px;min-height:120px;border-radius:14px;background:var(--cream);display:grid;place-items:center;overflow:hidden"><span class="muted">…</span></div>
+      <div style="flex:1;min-width:220px"><span class="kicker">طلب جديد</span><h3 style="margin:6px 0">${esc(r.profiles?.full_name || '')} · ${r.amount} د.أ</h3><p class="muted" style="margin:0 0 12px">${esc(planTitle(r.plan_code))}${r.payer_name ? ' · المحوِّل: ' + esc(r.payer_name) : ''}</p>
+      <button class="btn solid" id="fOk" style="font-size:18px;padding:14px 28px">تفعيل الآن ✓</button></div>`;
+    v.prepend(card); card.scrollIntoView({ block: 'start' });
+    if (r.receipt_path) sb.storage.from('receipts').createSignedUrl(r.receipt_path, 300).then(({ data }) => {
+      if (!data) return; const isPdf = /\.pdf$/i.test(r.receipt_path);
+      $('#fRc').innerHTML = isPdf ? `<a class="link" href="${data.signedUrl}" target="_blank" rel="noopener">فتح الإيصال (PDF)</a>` : `<a href="${data.signedUrl}" target="_blank" rel="noopener"><img src="${data.signedUrl}" alt="الإيصال" style="width:100%;display:block"></a>`;
+    });
+    $('#fOk').onclick = async (e) => { e.target.disabled = true; const { error } = await sb.rpc('approve_payment', { p_request: r.id, p_note: null });
+      if (error) { e.target.disabled = false; return toast(errText(error), true); } toast('فُعّل الاشتراك ✓'); location.hash = 'pay'; pay(v, 'pending'); refreshBadges(); };
+  }
+}
+
+// ================= تنبيه فوري بالطلبات الجديدة =================
+async function refreshBadges() {
+  const [a, b] = await Promise.all([
+    sb.from('payment_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    sb.from('booklet_orders').select('id', { count: 'exact', head: true }).eq('status', 'new')]);
+  const set = (k, n, base) => { const btn = $(`#tabs [data-k="${k}"]`); if (btn) btn.textContent = n ? `${base} (${n})` : base; };
+  set('pay', a.count || 0, 'طلبات الدفع'); set('books', b.count || 0, 'الدوسيات');
+  const n = (a.count || 0) + (b.count || 0); document.title = (n ? `(${n}) ` : '') + document.title.replace(/^\(\d+\) /, '');
+}
+function beep() { try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(.2, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .6); o.start(); o.stop(c.currentTime + .6); } catch (e) {} }
+function liveAlerts() {
+  refreshBadges();
+  document.addEventListener('click', () => { try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} }, { once: true });
+  const notify = (t, b, hash) => {
+    beep(); toast(t + ' — ' + b); refreshBadges();
+    try { if (window.Notification && Notification.permission === 'granted') { const n = new Notification(t, { body: b, icon: 'assets/img/icon-192.png' }); n.onclick = () => { window.focus(); location.hash = hash; go(hash.split('=')[0], hash.split('=')[1]); }; } } catch (e) {}
+    const cur = location.hash.slice(1).split('=')[0]; if (cur === hash.split('=')[0]) go(cur);
+  };
+  sb.channel('admin-alerts')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'payment_requests' }, ({ new: r }) => notify('إيصال دفع جديد', `${r.amount} د.أ · ${planTitle(r.plan_code)}`, 'pay=' + r.id))
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'booklet_orders' }, ({ new: o }) => notify('طلب دوسية مطبوعة', `${o.name} · ${o.city} · ${o.total} د.أ`, 'books'))
+    .subscribe();
+  setInterval(refreshBadges, 120000);
 }
 
 // ================= الطلاب =================

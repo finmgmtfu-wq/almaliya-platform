@@ -34,13 +34,39 @@ const FAQ0 = [
   ['هل الشرح وفق المنهاج الجديد؟', 'الدروس مبنيّة على أحدث طبعة من كتب المنهاج الأردني، ودروس التكميلي مبنيّة على طبعة 2025 الخاصّة به.'],
   ['ماذا أفعل إذا لم أفهم فكرة ما؟', 'هذا جزء طبيعي من التعلّم. أعد مشاهدة الفيديو، واقرأ شرح الإجابات في الاختبار، ثم احضر البثّ المباشر لنحلّ أسئلتك معًا.']
 ];
-const FAQ = FAQ0.filter(([q]) => !(FT === 'uni' && q.includes('المنهاج'))).map(([q, a]) => [q, FT === 'uni' ? a.replace('الدرس الأول من كل وحدة', 'الفصل الأول من كل مساق') : a]);
+const FAQ_SCHOOL = [
+  ['ما الصفوف المشمولة؟', 'الثقافة المالية للصفوف من السابع إلى الحادي عشر، والدروس مرتّبة كما في الكتاب المدرسي.'],
+  ['هل أستطيع التجربة قبل الاشتراك؟', 'نعم. الدرس الأول من كل وحدة مجاني كاملًا مع أسئلته، ويُعرض لك جزء من الدرس الثاني كذلك.'],
+  ['عندي إخوة في صفوف مختلفة، فماذا نفعل؟', 'باقة العائلة تتّسع لثلاثة طلاب في حساب واحد، ويختار كلّ طالب صفّه، ويرى نتائجه وحده.'],
+  ['كيف يدفع وليّ الأمر؟', 'يختار الباقة، ثم يحوّل المبلغ عبر CliQ ويرفع صورة الإيصال، فنفعّل الاشتراك خلال 15 دقيقة.'],
+  ['أخطأت في السؤال، فماذا أفعل؟', 'لا بأس، فالخطأ جزء من التعلّم. لكلّ سؤال محاولة ثانية وتفسير للإجابة، وتستطيع إعادة الاختبار متى شئت.']
+];
+const FAQ_UNI = [
+  ['هل يناسب الشرح مساق جامعتي؟', 'المساقات مبنيّة على الموضوعات الأساسية التي تُدرَّس في الجامعات، ومرتّبة فصلًا بعد فصل، فتجد فيها مادّة مساقك أيًّا كانت جامعتك.'],
+  ['هل يوجد محتوى مجاني؟', 'نعم. الفصل الأول من كل مساق متاح كاملًا مع تمارينه.'],
+  ['كيف أشترك وأدفع؟', 'تختار المساق أو الفصل، ثم تحوّل المبلغ عبر CliQ وترفع صورة الإيصال، فنفعّل اشتراكك خلال 15 دقيقة.'],
+  ['على كم جهاز أستطيع الدخول؟', 'يفتح حسابك على أيّ جهاز، غير أنّ الحساب يعمل على جهاز واحد في الوقت نفسه.'],
+  ['ماذا أفعل إذا لم أفهم فكرة ما؟', 'اقرأ تفسير إجابات التمارين، ثم احضر البثّ المباشر لنحلّ أسئلتك معًا.']
+];
+const FAQ_T = [
+  FAQ0[0],
+  ['هل يناسب الشرح جيل 2009 والتكميلي 2008؟', 'الدروس مبنيّة على الطبعة الجديدة من الكتاب لجيل 2009، ونوضّح لطلبة التكميلي ما يختلف في طبعتهم.'],
+  ['كيف أعرف الدروس الأهمّ للامتحان؟', 'بجانب كلّ درس وزنه في امتحان الوزارة السابق، فتعرف أين تركّز جهدك، ثم تتدرّب على أسئلة بنمط الوزارة.'],
+  FAQ0[1], FAQ0[4]
+];
+const FAQ = FT === 'school' ? FAQ_SCHOOL : FT === 'uni' ? FAQ_UNI : FT === 'tawjihi' ? FAQ_T : FAQ0;
 $('#faq').innerHTML = FAQ.map(([q, a], i) => `<div class="q${i === 0 ? ' open' : ''}"><button type="button" aria-expanded="${i === 0}">${esc(q)}<i>${PLUS}</i></button><div class="a"><div>${esc(a)}</div></div></div>`).join('');
 $$('#faq .q button').forEach(b => b.onclick = () => { const q = b.parentElement; const o = q.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
 
 // ===== جرّب بنفسك: سحب وإفلات، أو ضغط ثم ضغط =====
 const answer = { car: 'dr', bank: 'cr' };
 const label = { car: 'ح/ السيارة', bank: 'ح/ البنك' };
+const UNI_TRY = FT === 'uni';
+if (UNI_TRY) {
+  label.car = 'ح/ اللوازم'; label.bank = 'ح/ الدائنين';
+  const q = $('#tryQ'); if (q) q.textContent = 'اشترت منشأةٌ لوازم مكتبية بمبلغ 10,000 دينار على الحساب. اسحب كلّ حساب إلى جهته الصحيحة، أو اضغط عليه ثم اضغط على الجهة.';
+  $$('.acc-pill').forEach(p => { p.textContent = label[p.dataset.acc]; });
+}
 let picked = null; const placed = {};
 const msg = $('#tryMsg');
 function say(t, c) { msg.textContent = t; msg.style.color = c; }
@@ -48,7 +74,7 @@ function place(acc, side, dropEl) {
   if (!acc || placed[acc]) return;
   if (answer[acc] !== side) {
     dropEl.classList.remove('shake'); void dropEl.offsetWidth; dropEl.classList.add('shake');
-    say(acc === 'car' ? 'فكّر مرة أخرى: السيارة دخلت إلى الشركة، والأصل الذي يزيد يُسجَّل في الجانب المدين.' : 'اقتربت! المبلغ خرج من البنك، والأصل الذي ينقص يُسجَّل في الجانب الدائن.', 'var(--orange2)');
+    say(UNI_TRY ? (acc === 'car' ? 'فكّر مرة أخرى: اللوازم أصل زاد لدى المنشأة، والأصل الذي يزيد يُسجَّل مدينًا.' : 'اقتربت! الشراء على الحساب يزيد الالتزامات، والالتزام الذي يزيد يُسجَّل دائنًا.') : (acc === 'car' ? 'فكّر مرة أخرى: السيارة دخلت إلى الشركة، والأصل الذي يزيد يُسجَّل في الجانب المدين.' : 'اقتربت! المبلغ خرج من البنك، والأصل الذي ينقص يُسجَّل في الجانب الدائن.'), 'var(--orange2)');
     return;
   }
   dropEl.textContent = (side === 'dr' ? 'من ' : 'إلى ') + label[acc];
@@ -146,4 +172,70 @@ $('#tryReset').onclick = () => {
       <ul>${(p.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
       ${ft ? `<a class="cta block" style="margin-top:auto" href="pricing.html?v=t09">اشترك الآن ${ARROW}</a>` : `<a class="pill" style="margin-top:auto" href="pricing.html?v=${p.track}">اختر الباقة</a>`}</div>`;
   }).join('') || '<p class="muted">ستظهر الباقات قريبًا.</p>';
+})();
+
+// ===== تحدّي المصروف (مسار المدرسة) =====
+(function game() {
+  const st = $('#gStage'); if (!st) return;
+  const ITEMS = [
+    ['🥪', 'سندويشة الاستراحة', 0.75, 'need', 'الطعام حاجة أساسية لا تستغني عنها في يومك المدرسي.'],
+    ['🎮', 'شحن جواهر للعبتك', 2.00, 'want', 'ممتعة، لكنّك تستطيع أن تعيش من دونها أو تؤجّلها.'],
+    ['🚌', 'مواصلات الأسبوع', 1.50, 'need', 'من دونها لن تصل إلى مدرستك، فهي حاجة.'],
+    ['🥤', 'مشروب غازي وشيبس', 0.75, 'want', 'طعمها لذيذ، لكنّها ليست ضرورية لصحّتك أو دراستك.'],
+    ['📓', 'دفتر وأقلام للمدرسة', 1.00, 'need', 'أدوات الدراسة حاجة؛ من دونها لا تستطيع أن تتعلّم.'],
+    ['📱', 'غطاء جديد للجوال', 1.50, 'want', 'غطاؤك القديم يؤدّي الغرض، فالجديد رغبة.']
+  ];
+  const WALLET = 5, GOAL = 12;
+  const f2 = (n) => n.toFixed(2);
+  let i = 0, res = [];
+  function sortView(msg = '', cls = '') {
+    const it = ITEMS[i];
+    st.innerHTML = `<div class="gtop"><span>المشترى ${i + 1} من ${ITEMS.length}</span><span class="dots">${ITEMS.map((_, k) => `<i class="${k < res.length ? (res[k] ? 'ok' : 'no') : k === i ? 'cur' : ''}"></i>`).join('')}</span></div>
+      <div class="gcard ${cls}" id="gCard"><div class="em">${it[0]}</div><b>${it[1]}</b><span class="pr">${f2(it[2])} د.أ</span></div>
+      <div class="gbtns"><button class="gb-need" data-a="need">حاجة<small>لا أستغني عنها</small></button><button class="gb-want" data-a="want">رغبة<small>يمكن تأجيلها</small></button></div>
+      <p class="gmsg">${msg}</p>`;
+    $$('.gbtns button', st).forEach(b => b.onclick = () => choose(b.dataset.a));
+  }
+  let tried = false;
+  function choose(a) {
+    const it = ITEMS[i], card = $('#gCard');
+    if (a !== it[3] && !tried) {
+      tried = true; card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      $('.gmsg', st).innerHTML = `<span style="color:var(--orange2)">فكّر مرة أخرى 🤔 اسأل نفسك: هل أستطيع أن أعيش يومي من دونها؟</span>`;
+      return;
+    }
+    res.push(!tried); tried = false;
+    card.classList.add(it[3] === 'need' ? 'out-r' : 'out-l');
+    $$('.gbtns button', st).forEach(b => b.disabled = true);
+    $('.gmsg', st).innerHTML = `<span style="color:var(--green)">${res[res.length - 1] ? 'صحيح! ' : ''}${it[4]}</span>`;
+    setTimeout(() => { i++; i < ITEMS.length ? sortView() : summary(); }, 1500);
+  }
+  function summary() {
+    const needs = ITEMS.filter(x => x[3] === 'need'), wants = ITEMS.filter(x => x[3] === 'want');
+    const nT = needs.reduce((a, x) => a + x[2], 0), wT = wants.reduce((a, x) => a + x[2], 0), left = WALLET - nT;
+    const score = res.filter(Boolean).length;
+    st.innerHTML = `<div class="gtop"><span>نتيجتك</span><span class="stars">${'⭐'.repeat(score)}${'☆'.repeat(ITEMS.length - score)}</span></div>
+      <div class="bins"><div><b>الحاجات · ${f2(nT)} د.أ</b>${needs.map(x => `<span>${x[0]}</span>`).join('')}</div><div><b>الرغبات · ${f2(wT)} د.أ</b>${wants.map(x => `<span>${x[0]}</span>`).join('')}</div></div>
+      <p class="gres">بعد الحاجات يبقى معك <b>${f2(left)} د.أ</b>، والرغبات كلّها تكلّف ${f2(wT)} د.أ. لن يكفيك المصروف لكلّ شيء، وهنا يبدأ التخطيط!</p>
+      <button class="btn solid" id="gNext" style="align-self:flex-start">إلى الحصّالة 🐷</button>`;
+    $('#gNext').onclick = () => jar(left);
+  }
+  function jar(left) {
+    st.innerHTML = `<div class="gtop"><span>هدفك: سمّاعات لاسلكية 🎧</span><span>${GOAL} د.أ</span></div>
+      <div class="jarw"><div class="jar"><i id="jFill"></i><em>🐷</em></div>
+        <div style="flex:1"><label for="jRng" style="font-weight:700">كم تدّخر كلّ أسبوع؟ <b id="jVal" style="color:var(--green)"></b></label>
+        <input type="range" class="rng" id="jRng" min="0.25" max="${left}" step="0.25" value="0.50"><p class="gres" id="jOut"></p></div></div>
+      <p class="gmsg" id="jTip"></p>
+      <button class="link" id="gAgain" type="button" style="align-self:flex-start">العب مرة أخرى</button>`;
+    const r = $('#jRng'), upd = () => {
+      const v = +r.value, w = Math.ceil(GOAL / v);
+      $('#jVal').textContent = f2(v) + ' د.أ';
+      $('#jOut').innerHTML = `تشتري السمّاعات بعد <b>${w}</b> ${w <= 10 && w > 2 ? 'أسابيع' : 'أسبوعًا'}، ويبقى لرغباتك ${f2(left - v)} د.أ كلّ أسبوع.`;
+      $('#jFill').style.height = Math.min(100, Math.round(v / left * 100)) + '%';
+      $('#jTip').textContent = v >= left ? 'ادّخرت كلّ الباقي: أسرع طريق إلى هدفك، لكن لا شيء لرغباتك هذا الأسبوع.' : v <= 0.5 ? 'ادّخار قليل يعني انتظارًا طويلًا. جرّب أن تزيده قليلًا.' : 'توازن جميل بين الادّخار والاستمتاع بمصروفك 👏';
+    };
+    r.oninput = upd; upd();
+    $('#gAgain').onclick = () => { i = 0; res = []; sortView(); };
+  }
+  sortView('اختر: حاجة أم رغبة؟');
 })();
