@@ -45,7 +45,7 @@ async function pay(v, status = 'pending', focus = null) {
     <table class="ledger"><thead><tr><th>التاريخ</th><th>الطالب</th><th>الباقة</th><th>المبلغ</th><th>المحوِّل</th><th>الإيصال</th><th></th></tr></thead><tbody>
     ${(rs || []).map(r => `<tr data-id="${r.id}"><td class="mono" style="font-size:13px">${esc(fmtDate(r.created_at))}</td>
       <td><b>${esc(r.profiles?.full_name || '')}</b><br><span class="muted mono" style="font-size:12px" dir="ltr">${esc(r.profiles?.phone || '')}</span></td>
-      <td>${esc(planTitle(r.plan_code))}${r.units ? '<br><span class="muted" style="font-size:13px">' + esc(r.units.seq + '. ' + r.units.title) + '</span>' : ''}${r.grade ? '<br><span class="muted">الصف ' + GRADE[r.grade] + '</span>' : ''}</td>
+      <td>${esc(planTitle(r.plan_code))}${r.units ? '<br><span class="muted" style="font-size:13px">' + esc(r.units.seq + '. ' + r.units.title) + '</span>' : ''}${r.grade ? '<br><span class="muted">الصف ' + GRADE[r.grade] + '</span>' : ''}${r.grades?.length ? '<br><span class="muted">الصفوف: ' + r.grades.map(g => GRADE[g]).join('، ') + '</span>' : ''}</td>
       <td class="mono">${r.amount} ${r.currency === 'JOD' ? 'د.أ' : '$'}</td><td>${esc(r.payer_name || '')}</td>
       <td>${r.receipt_path ? `<button class="link" data-rc="${esc(r.receipt_path)}">عرض</button>` : '—'}</td>
       <td>${status === 'pending' ? `<button class="btn solid sm" data-ok="${r.id}">تفعيل</button> <button class="btn sm" data-no="${r.id}">رفض</button>` : esc(r.admin_note || '')}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">لا توجد طلبات.</td></tr>'}

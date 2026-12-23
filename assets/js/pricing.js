@@ -35,7 +35,7 @@ function regBar() {
   $$('#crs button').forEach(b => b.onclick = () => { course = b.dataset.c; chosen = null; try { localStorage.setItem('mb_course', course); } catch {} draw(); });
 }
 const IMGS = new Set(['t09_unit', 't09_full', 't09_first100', 'tk_unit', 'tk_intensive', 'tk_full', 'sc_grade', 'sc_family', 'uni_chapter', 'uni_course', 'uni_midterm']);
-const imgOf = (pl) => IMGS.has(pl.code) ? pl.code : pl.track === 'uni' ? (pl.kind === 'chapter' ? 'uni_chapter' : 'uni_course') : 'uni_course';
+const imgOf = (pl) => IMGS.has(pl.code) ? pl.code : /^sc_g\d/.test(pl.code) ? 'sc_grade' : pl.track === 'uni' ? (pl.kind === 'chapter' ? 'uni_chapter' : 'uni_course') : 'uni_course';
 const semNow = currentSemester();
 const visible = () => (plans || []).filter(pl => pl.track === 'uni' || pl.semester == null || pl.semester === semNow || (pl.track === 'tawjihi' && semNow === 2)).filter(pl => view === 'school' ? pl.track === 'school' : view === 'uni' ? pl.track === 'uni' && (pl.course || 'acc1') === course
   : pl.track === 'tawjihi' && pl.cohort === (view === 't08' ? '2008' : '2009'))
@@ -51,13 +51,14 @@ function draw() {
   seg(); regBar();
   $('#kick').textContent = 'الباقات · ' + TRACKS.find(t => t[0] === view)[1];
   const list = visible();
-  const featIdx = list.length >= 3 ? 1 : list.findIndex(x => x.badge);
+  if (view === 'school' && p?.grade) { const k = list.findIndex(x => x.grade === p.grade); if (k > 0) list.unshift(...list.splice(k, 1)); }
+  const featIdx = view === 'school' ? list.findIndex(x => p?.grade ? x.grade === p.grade : x.pick_grades) : list.length >= 3 ? 1 : list.findIndex(x => x.badge);
   $('#cards').style.setProperty('--cols', Math.min(list.length || 1, 3));
   $('#cards').innerHTML = list.map((pl, i) => {
     const pr = priceOf(pl, region), feat = i === featIdx;
     const left = pl.max_buyers ? pl.max_buyers - (buyers[pl.code] || 0) : null;
     return `<article class="pc ${feat ? 'feat' : ''} ${chosen?.code === pl.code ? 'sel' : ''}" style="animation-delay:${i * .08}s">
-      ${pl.badge ? `<span class="badge">${esc(pl.badge)}</span>` : ''}
+      ${pl.badge ? `<span class="badge">${esc(pl.badge)}</span>` : p?.grade && pl.grade === p.grade ? '<span class="badge">صفّك</span>' : ''}
       <div class="img"><img src="assets/img/plans-clean/${esc(imgOf(pl))}.webp" alt="" loading="lazy"></div>
       <div class="in"><span class="muted" style="font-size:14px;font-weight:600">${esc(pl.tag || '')}</span>
       <b style="font-size:25px">${esc(pl.title)}${pl.track !== 'uni' && 'semester' in pl ? `<span class="semchip">${pl.semester ? SEM[pl.semester] : 'الفصلان'}</span>` : ''}</b>
@@ -91,6 +92,12 @@ async function checkout() {
     if (chosen.track !== 'uni' && chosen.semester) q = q.eq('semester', chosen.semester);
     const { data: us } = await q;
     sc.innerHTML = `<div class="field"><label for="unitSel">${chosen.track === 'uni' ? 'اختر الفصل' : 'اختر الوحدة'}</label><select class="input" id="unitSel">${(us || []).map(u => `<option value="${u.id}">${u.seq}. ${esc(u.title)}</option>`).join('')}</select></div>`;
+  }
+  if (chosen.pick_grades) {
+    const def = [p.grade || 9];
+    const opt = (sel, none) => `${none ? '<option value="">—</option>' : ''}${[7, 8, 9, 10, 11].map(g => `<option value="${g}" ${g === sel ? 'selected' : ''}>الصف ${GRADE[g]}</option>`).join('')}`;
+    sc.innerHTML = `<div class="field"><label>اختر صفوف الطلاب (حتى ${chosen.pick_grades})</label><div style="display:grid;gap:8px">${Array.from({ length: chosen.pick_grades }, (_, i) => `<select class="input" data-gs aria-label="صف الطالب ${i + 1}">${opt(def[i], i > 0)}</select>`).join('')}</div>
+      <p class="muted" style="font-size:14px;margin:6px 0 0">تفتح الباقة الصفوف التي تختارها هنا فقط.</p></div>`;
   }
   if (chosen.needs_grade) {
     sc.innerHTML = `<div class="field"><label for="gradeSel">اختر الصف</label><select class="input" id="gradeSel">${[7, 8, 9, 10, 11].map(g => `<option value="${g}" ${g === (p.grade || 9) ? 'selected' : ''}>الصف ${GRADE[g]}</option>`).join('')}</select></div>`;
@@ -131,6 +138,10 @@ async function sendCliq() {
     const row = { account_id: p.id, plan_code: chosen.code, amount: pr.v, currency: 'JOD', method: 'cliq', payer_name: $('#payer').value.trim(), receipt_path: path };
     if (chosen.needs_unit) row.unit_id = +$('#unitSel').value;
     if (chosen.needs_grade) row.grade = +$('#gradeSel').value;
+    if (chosen.pick_grades) {
+      row.grades = [...new Set($$('[data-gs]').map(x => +x.value).filter(Boolean))];
+      if (!row.grades.length) throw new Error('اختر صفًّا واحدًا على الأقل.');
+    }
     const { data: ins, error } = await sb.from('payment_requests').insert(row).select('id').single();
     if (error) throw error;
     const link = new URL('admin.html#pay=' + ins.id, location.href).href;
